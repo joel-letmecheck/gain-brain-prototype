@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gain workspace demo (round 2)</title>
+<meta name="claude:search" content="An interactive demo of a connected AI workspace for Gain Lawyers, a Queensland personal injury firm. It shows web leads arriving in a CRM and being triaged, matters in an Actionstep-style view with Queensland CTP claim steps, an Outlook-style inbox that files emails to matters, a client portal, and an overnight run with a live feed, a calendar clash fix, a live intake call handled by AI, a key dates check with drafted letters, a 214-page medical chronology, a damages estimate, plain-English rewrites of draft emails, client updates, an Ask panel, and a private AI screen where a Claude button sends prompts through a redactor that swaps client details for consistent stand-ins and restores them afterwards. Gain green and orange branding, a guided walkthrough, fictional clients and demo figures.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20500.9%20503.2%22%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20rx%3D%2290%22%20fill%3D%22%23365E32%22/%3E%3Cpath%20fill%3D%22%23FF8343%22%20d%3D%22M452.8%2C294.4c0-21.9-17.8-39.7-39.7-39.7s-39.7%2C17.8-39.7%2C39.7%2C17.8%2C39.7%2C39.7%2C39.7%2C39.7-17.8%2C39.7-39.7Z%22/%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M57.8%2C354.5h79.8c7.9%2C16.8%2C26.8%2C25%2C53%2C25%2C38.3%2C0%2C59.3-16.8%2C59.3-69v-15.8c-16.2%2C23.9-42.5%2C36.4-75.1%2C36.4-55.1%2C0-124.4-37.5-124.4-137S108.3%2C52.9%2C190.1%2C52.9s138.5%2C56%2C138.5%2C144v110.9c0%2C102.7-62.5%2C142.4-137.5%2C142.4s-117.6-29.9-133.3-95.7h0ZM249.9%2C194.2c0-38.6-24.2-65.2-59.8-65.2s-59.8%2C26.6-59.8%2C65.2%2C24.2%2C60.8%2C59.8%2C60.8%2C59.8-22.3%2C59.8-60.8Z%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#365E32;--g2:#2b4b28;--g3:#7ABA78;--gl:#e6eee3;--o:#FF8343;--o2:#d9662a;--ol:#fff0e7;--cream:#EEF0E5;--bg:#f6f7f2;--card:#fff;--ink:#111111;--mut:#5d6b59;--line:#dde2d6;--red:#c4372c;--redl:#fbe9e7;--amb:#a86400;--ambl:#fff4dc;--blue:#2d5f9a;--bluel:#e8f0fa;--hi:#fff6c2;--sh:0 1px 2px rgba(29,42,26,.06),0 4px 14px rgba(29,42,26,.06)}
+[data-theme=dark]{color-scheme:dark;--bg:#141a13;--card:#1d251b;--cream:#232c21;--ink:#eef2ea;--mut:#a7b3a2;--line:#33402f;--gl:#26361f;--ol:#3a2618;--redl:#3a1f1c;--ambl:#3a2e14;--bluel:#1c2a3a;--hi:#4a4416;--sh:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font:15px/1.5 Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,.disp{font-family:Figtree,system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;margin:0}
+h1{font-family:Fredoka,Figtree,sans-serif;font-weight:600}
+h1{font-size:clamp(22px,3vw,30px);line-height:1.15}h2{font-size:20px}h3{font-size:16px}
+p{margin:0}
+.mut{color:var(--mut)}.small{font-size:13px}.tiny{font-size:12px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+/* top bar */
+.top{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;position:sticky;top:0;z-index:30}
+.logo{display:flex;align-items:center;line-height:0}.logo .lg{height:26px;width:auto}
+.app{font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.35);padding-left:12px;white-space:nowrap}
+.search{flex:1;max-width:420px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:7px 12px;color:#e9f0e6;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 13px;cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{border-color:var(--g3)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.o{background:var(--o);border-color:var(--o);color:#fff}.btn.o:hover{background:var(--o2)}
+.btn.g{background:var(--g);border-color:var(--g);color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{padding:4px 9px;font-size:13px}
+.top .btn{border-color:rgba(255,255,255,.35);background:transparent;color:#fff}
+.top .btn.o{background:var(--o);border-color:var(--o)}
+.claude{background:#fff!important;color:var(--g2)!important;border-color:#fff!important}
+.claude .lk{font-size:11px;background:var(--gl);color:var(--g2);border-radius:5px;padding:1px 5px;font-weight:700}
+.av{width:32px;height:32px;border-radius:50%;background:var(--o);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+/* layout */
+.shell{display:grid;grid-template-columns:210px 1fr;min-height:calc(100vh - 54px)}
+nav.rail{background:var(--card);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px;position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto}
+.rail button{display:flex;gap:10px;align-items:center;border:0;background:transparent;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:left;font-weight:600;font-size:14px;width:100%}
+.rail button:hover{background:var(--cream)}
+.rail button[aria-current=page]{background:var(--gl);color:var(--g)}
+[data-theme=dark] .rail button[aria-current=page]{color:#cfe6c8}
+.rail .ic{width:22px;text-align:center;font-size:16px}
+.rail .sub{display:block;font-weight:500;font-size:11px;color:var(--mut)}
+.rail .n{margin-left:auto;background:var(--o);color:#fff;border-radius:10px;font-size:11px;padding:0 7px}
+.rail hr{border:0;border-top:1px solid var(--line);margin:10px 4px}
+.railnote{font-size:12px;color:var(--mut);padding:6px 10px;margin-top:auto}
+main{padding:20px 24px 120px;max-width:1280px;width:100%}
+section.view{display:none}section.view.on{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.vh{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.vh .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--o2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--sh)}
+.card h3{margin-bottom:8px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--cream);white-space:nowrap}
+.chip.g{background:var(--gl);color:var(--g)}.chip.o{background:var(--ol);color:var(--o2)}.chip.r{background:var(--redl);color:var(--red)}.chip.a{background:var(--ambl);color:var(--amb)}.chip.b{background:var(--bluel);color:var(--blue)}
+[data-theme=dark] .chip.g{color:#b9dcae}[data-theme=dark] .chip.o{color:#ffb88f}[data-theme=dark] .chip.r{color:#ff9b91}[data-theme=dark] .chip.b{color:#9cc3f0}[data-theme=dark] .chip.a{color:#f2c46b}
+.stat b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(21px,2.6vw,30px);font-weight:600;color:var(--g);line-height:1.1}
+[data-theme=dark] .stat b{color:#a9d69c}
+.stat span{font-size:13px;color:var(--mut)}
+.demo{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+/* steps */
+.steps{display:flex;flex-direction:column;gap:7px}
+.step{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--o);animation:sp .8s linear infinite;flex:none;margin-top:3px}
+.spin.ok{animation:none;border-color:var(--g3);background:var(--g3);position:relative}
+.spin.ok::after{content:'';position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--cream)}
+tr.sel td{background:var(--gl)}
+tr.flag td{background:var(--redl)}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+/* today */
+.eco{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch}
+.node{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px;cursor:pointer;text-align:left;position:relative;z-index:1}
+.node:hover{border-color:var(--o)}
+.node .t{font-weight:700;font-size:14px}.node .s{font-size:12px;color:var(--mut)}
+.node b{font-family:Fredoka,sans-serif;font-size:22px;color:var(--g);display:block;margin-top:4px}
+[data-theme=dark] .node b{color:#a9d69c}
+.flow{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--gl),var(--gl));position:relative;overflow:hidden;margin:2px 4% 0}
+.flow::after{content:'';position:absolute;inset:0;width:30%;background:linear-gradient(90deg,transparent,var(--o),transparent);animation:fl 2.6s linear infinite}
+@keyframes fl{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.shield{margin-top:10px;border:1.5px dashed var(--g3);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--gl)}
+.shield b{font-weight:700}
+.q{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q .w{flex:1}
+.q .w b{display:block;font-size:14px}
+.pri{width:8px;align-self:stretch;border-radius:4px;background:var(--line);flex:none}
+.pri.r{background:var(--red)}.pri.a{background:var(--o)}
+/* CRM */
+.kan{display:grid;grid-template-columns:repeat(5,minmax(170px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--cream);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:120px}
+.col h4{margin:0 0 2px;font-size:13px;display:flex;justify-content:space-between}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer;font-size:13px;text-align:left}
+.lead:hover,.lead.sel{border-color:var(--o)}
+.lead b{display:block;font-size:14px}
+.lead.new{animation:pop .6s}
+@keyframes pop{0%{transform:scale(.9);opacity:0}}
+.score{font-weight:700;color:var(--g)}
+.ld{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px}
+.kv span{color:var(--mut)}
+.kv .need{background:var(--ambl);border-radius:4px;padding:0 4px}
+.draft{white-space:pre-wrap;background:var(--cream);border-radius:10px;padding:12px;font-size:14px;min-height:60px;border:1px solid var(--line)}
+.typing::after{content:'▍';color:var(--o);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+/* matters */
+.mhead{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.track{display:flex;gap:0;overflow-x:auto;margin:14px 0 4px;padding-bottom:4px}
+.track div{flex:1 0 118px;position:relative;padding:22px 8px 0 0;font-size:12px;line-height:1.3}
+.track div::before{content:'';position:absolute;top:7px;left:0;right:0;height:3px;background:var(--line)}
+.track div::after{content:'';position:absolute;top:2px;left:0;width:13px;height:13px;border-radius:50%;background:var(--card);border:2px solid var(--line)}
+.track .d::before{background:var(--g3)}.track .d::after{background:var(--g3);border-color:var(--g3)}
+.track .c::after{background:var(--o);border-color:var(--o);box-shadow:0 0 0 4px var(--ol)}
+.track .c{font-weight:700}
+.track small{display:block;color:var(--mut);font-weight:500}
+.stabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0;overflow-x:auto}
+.stabs button{border:0;background:transparent;padding:8px 12px;cursor:pointer;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.stabs button[aria-pressed=true]{border-color:var(--o);color:var(--o2)}
+.bundle{display:grid;grid-template-columns:repeat(auto-fill,minmax(9px,1fr));gap:2px}
+.bundle i{height:12px;border-radius:2px;background:var(--line)}
+.bundle i.r{background:var(--gl)}.bundle i.h{background:var(--g3)}.bundle i.f{background:var(--o)}
+.ev{border-left:3px solid var(--g3);padding:4px 0 8px 12px;margin-left:4px;font-size:14px}
+.ev.flag{border-color:var(--o)}
+.ev .d{font-weight:700;font-size:13px}
+.src{border:0;background:var(--bluel);color:var(--blue);border-radius:5px;padding:1px 7px;font-size:12px;font-weight:600;cursor:pointer}
+.fd{display:flex;gap:10px;padding:10px;border-radius:10px;background:var(--cream);margin-bottom:8px;font-size:14px}
+.fd.p{background:var(--ol)}
+.fd .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--g3);color:#fff;font-weight:700;font-size:12px;flex:none}
+.fd.p .ic{background:var(--o)}
+.tog{display:flex;align-items:center;gap:8px;cursor:pointer;border:0;background:none;padding:0;font-weight:600}
+.tog i{width:38px;height:22px;border-radius:12px;background:var(--line);position:relative;transition:.2s}
+.tog i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.tog[aria-checked=true] i{background:var(--g3)}.tog[aria-checked=true] i::after{left:19px}
+.range{position:relative;height:12px;background:var(--cream);border-radius:6px;margin:14px 0 6px}
+.range .band{position:absolute;top:0;bottom:0;background:var(--gl);border:1px solid var(--g3);border-radius:6px;transition:.5s}
+.range .mk{position:absolute;top:-4px;width:4px;height:20px;background:var(--o);border-radius:2px;transition:.5s}
+tr.chg td{background:var(--hi);transition:background 1.5s}
+/* outlook */
+.ol{display:grid;grid-template-columns:150px 300px 1fr 260px;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden;min-height:560px;box-shadow:var(--sh)}
+.ol>div{border-right:1px solid var(--line);min-height:0}
+.ol>div:last-child{border-right:0}
+.olbar{grid-column:1/-1;display:flex;gap:10px;align-items:center;padding:8px 12px;background:var(--bluel);border-bottom:1px solid var(--line);font-size:13px}
+.olbar b{color:var(--blue)}
+.fold{padding:10px 6px;font-size:13px}
+.fold div{padding:6px 8px;border-radius:6px;display:flex;justify-content:space-between}
+.fold .on{background:var(--bluel);font-weight:700}
+.mlist{overflow:auto;max-height:640px}
+.mi{padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;border-left:3px solid transparent}
+.mi:hover{background:var(--cream)}
+.mi.sel{background:var(--bluel);border-left-color:var(--blue)}
+.mi.unread b{font-weight:800}
+.mi .f{display:flex;justify-content:space-between;gap:6px}
+.mi .sub{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .pv{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .tg{margin-top:4px}
+.read{padding:16px;overflow:auto;max-height:640px}
+.read .hd b{font-size:17px;display:block}
+.read .body{white-space:pre-wrap;font-size:14px;margin-top:12px;line-height:1.55}
+.addin{background:var(--cream);padding:12px;overflow:auto;max-height:640px}
+.addin h4{margin:0 0 8px;display:flex;align-items:center;gap:6px;font-size:14px}
+.addin .box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;margin-bottom:8px}
+/* portal */
+.phone{width:340px;max-width:100%;border:10px solid #1d2a1a;border-radius:34px;background:var(--bg);overflow:hidden;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.phone .ph{background:var(--g);color:#fff;padding:14px 16px 16px}
+.phone .ph .logo .lg{height:19px}
+.phone .pb{padding:12px;display:flex;flex-direction:column;gap:10px;max-height:600px;overflow:auto}
+.pc{background:var(--card);border-radius:12px;padding:12px;border:1px solid var(--line);font-size:13px}
+.pc h3{font-size:15px;margin-bottom:6px}
+.vs{display:flex;flex-direction:column;gap:6px}
+.vs div{display:flex;gap:8px;align-items:flex-start}
+.vs i{width:12px;height:12px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:3px}
+.vs .d i{background:var(--g3);border-color:var(--g3)}.vs .c i{background:var(--o);border-color:var(--o)}
+.vs .c{font-weight:700}
+.msg{max-width:85%;padding:7px 10px;border-radius:12px;font-size:13px}
+.msg.me{align-self:flex-end;background:var(--g);color:#fff;border-bottom-right-radius:3px}
+.msg.them{background:var(--cream);border-bottom-left-radius:3px}
+.chat{display:flex;flex-direction:column;gap:6px}
+/* private AI */
+.pipe{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.pane{border:1px solid var(--line);border-radius:12px;background:var(--card);display:flex;flex-direction:column;overflow:hidden}
+.pane .ph2{padding:9px 12px;border-bottom:1px solid var(--line);font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}
+.pane .pbd{padding:12px;font-size:14px;white-space:pre-wrap;line-height:1.6;flex:1;min-height:170px}
+.pane.mid .ph2{background:var(--gl);color:var(--g)}
+[data-theme=dark] .pane.mid .ph2{color:#cfe6c8}
+.pane.out .ph2{background:var(--bluel);color:var(--blue)}
+textarea.inp{width:100%;min-height:200px;border:0;resize:vertical;background:transparent;line-height:1.6;outline:none}
+.pii{background:var(--hi);border-radius:4px;padding:0 2px;box-decoration-break:clone}
+.tok{background:var(--g);color:#fff;border-radius:4px;padding:0 4px;font-size:12px;font-weight:700;white-space:nowrap}
+.tok.o{background:var(--o)}
+.tok.al{background:var(--gl);color:var(--g);border:1px dashed var(--g3);font-weight:600}
+.pol{display:flex;gap:6px;flex-wrap:wrap}
+.pol button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.pol button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.arrowline{display:flex;gap:10px;align-items:center;justify-content:center;margin:12px 0;flex-wrap:wrap}
+.pill{border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px;background:var(--cream)}
+.pill.on{background:var(--g);color:#fff}
+.vault{font-size:13px}
+.vault div{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.warn{background:var(--redl);border-radius:10px;padding:10px 12px;font-size:13px}
+.ok{background:var(--gl);border-radius:10px;padding:10px 12px;font-size:13px}
+/* tour + modal */
+.tour{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:var(--g2);color:#fff;border-radius:14px;padding:12px 14px;display:none;gap:12px;align-items:center;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.tour.on{display:flex}
+.tour .num{font-family:Fredoka;font-size:22px;color:var(--o);flex:none}
+.tour p{flex:1;font-size:14px}
+.tour .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.tour .btn.o{background:var(--o);border-color:var(--o)}
+.glow{outline:3px solid var(--o);outline-offset:3px;border-radius:12px;transition:outline .3s}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;place-items:center;z-index:60;padding:16px}
+.modal.on{display:grid}
+.modal .card{max-width:560px;width:100%}
+mark{background:var(--hi);color:inherit;padding:0 2px}
+.foot{font-size:12px;color:var(--mut);margin-top:24px;border-top:1px solid var(--line);padding-top:12px}
+:focus-visible{outline:2px solid var(--o);outline-offset:2px}
+/* round 3: overnight, calendar, call, dates, records, ask */
+.agent{display:grid;grid-template-columns:18px 1fr auto;gap:4px 10px;align-items:center;padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer;border-radius:6px;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.agent:hover{background:var(--cream)}
+.agent .st{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.agent .bar{grid-column:2/4;height:4px;background:var(--cream);border-radius:3px;overflow:hidden}
+.agent .bar i{display:block;height:100%;background:var(--g3);width:0;transition:width .25s}
+.feed{margin-top:10px;font-size:13px;display:flex;flex-direction:column;gap:5px;max-height:180px;overflow:auto}
+.feed div{padding:6px 9px;background:var(--cream);border-radius:8px}
+.slot{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.slot .t{font-size:13px;color:var(--mut)}
+.slot .cal{border-left:3px solid var(--blue);padding-left:10px}
+.slot.prep .cal{border-left-color:var(--g3)}
+.slot.clash{background:var(--redl);border-radius:10px;padding:10px;border:0;margin-top:8px}
+.slot.moved{background:var(--gl);border-radius:10px;padding:10px;border:0;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.how b{display:block;margin-bottom:4px}
+.call{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ring{width:46px;height:46px;border-radius:50%;background:var(--o);display:grid;place-items:center;color:#fff;font-size:20px;flex:none}
+.ring.live{background:var(--g3);animation:pulse 1.4s infinite}
+.ring.off{background:var(--line);color:var(--mut)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(122,186,120,.6)}100%{box-shadow:0 0 0 14px rgba(122,186,120,0)}}
+.cols3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:14px}
+.tx{max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ln{background:var(--cream);border-radius:10px;padding:7px 10px;max-width:92%}
+.ln.c{align-self:flex-end;background:var(--bluel)}
+.ln small{display:block;font-size:11px;font-weight:700;color:var(--mut)}
+.fact{display:grid;grid-template-columns:105px 1fr;gap:8px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.fact>span:first-child{color:var(--mut)}
+.fact .v{color:var(--mut);font-style:italic}
+.fact.got .v{color:var(--ink);font-style:normal;font-weight:600}
+.fact.flash{animation:fl2 1.2s}
+@keyframes fl2{0%{background:var(--hi)}}
+.dlc{margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.dlc div{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:6px;background:var(--cream);font-size:13px}
+.dlc .x{text-decoration:line-through;opacity:.55}
+.dlc .win{background:var(--ol);font-weight:700}
+.alert{background:var(--ol);border-radius:8px;padding:8px 10px;font-size:13px}
+.meter{height:8px;background:var(--cream);border-radius:4px;overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--g3);transition:width .9s}
+.todo div{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.todo div span:nth-child(2){flex:1}
+.dline{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dline .days{text-align:center;font-family:Fredoka,sans-serif;font-size:22px;line-height:1;color:var(--g)}
+[data-theme=dark] .dline .days{color:#a9d69c}
+.dline .days small{display:block;font-family:Figtree,sans-serif;font-size:11px;color:var(--mut);margin-top:3px}
+.dline.u .days{color:var(--red)}.dline.m .days{color:var(--amb)}
+.dline.caught{border-color:var(--red);background:var(--redl)}
+.dline .why{font-size:13px;color:var(--mut);margin-top:3px}
+.dfilt button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.rules div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.rules div span:last-child{color:var(--mut);text-align:right}
+.rec{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.rec.done{opacity:.6}
+.ent{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line);font-size:14px;flex-wrap:wrap}
+.ent .d{font-weight:700;font-size:13px;min-width:92px}
+.ent .w{flex:1;min-width:180px}
+.ent.added .w{color:var(--g)}.ent.skipped .w{opacity:.45;text-decoration:line-through}
+.lk2{font-size:12px;font-weight:600}
+.askbtn{position:fixed;right:18px;bottom:18px;z-index:40;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+body.touring .askbtn{bottom:100px}
+.askd{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--card);border-left:1px solid var(--line);z-index:55;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s;box-shadow:-10px 0 30px rgba(0,0,0,.15)}
+.askd.on{transform:none}
+.askd header{background:var(--g);color:#fff;padding:12px 14px;display:flex;gap:10px;align-items:center}
+.askd header .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.askd .log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.askd .uq{align-self:flex-end;background:var(--g);color:#fff;border-radius:12px;padding:7px 11px;max-width:85%}
+.askd .an{background:var(--cream);border-radius:12px;padding:10px}
+.askd .tr{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);margin-bottom:8px}
+.askd .tr div{display:flex;gap:6px;align-items:center}
+.askd .tr .spin{width:12px;height:12px;margin:0}
+.askd .tr .spin.ok::after{left:3px;top:0;width:3px;height:6px}
+.askd form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.askd input{flex:1;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.sugg{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.sugg button{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:13px}
+.sugg button:hover{border-color:var(--o)}
+.dflow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.dflow .ar{color:var(--o);font-weight:700;font-size:20px;align-self:center;text-align:center}
+.dflow>div:not(.ar){border:1px solid var(--line);border-radius:10px;padding:10px;font-size:13px;background:var(--cream)}
+.dflow b{display:block}
+@media (max-width:1100px){.how{grid-template-columns:1fr 1fr}.cols3{grid-template-columns:1fr 1fr}.dflow{grid-template-columns:1fr}.dflow .ar{transform:rotate(90deg)}}
+@media (max-width:1100px){.ol{grid-template-columns:120px 250px 1fr}.addin{grid-column:1/-1;border-top:1px solid var(--line)}.g4{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+ .shell{grid-template-columns:1fr}
+ nav.rail{position:sticky;top:54px;height:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px;z-index:20}
+ .rail button{width:auto;white-space:nowrap;padding:7px 10px}.rail .sub,.rail hr,.railnote{display:none}
+ main{padding:14px 12px 140px}
+ .g2,.g3,.ld,.pipe,.cols3,.how{grid-template-columns:1fr}
+ .askbtn{right:10px;bottom:10px}
+ #dWrap{grid-template-columns:1fr!important}
+ .eco{grid-template-columns:1fr 1fr}
+ .ol{grid-template-columns:1fr}.ol .fold{display:none}.mlist{max-height:260px}
+ .search,.app{display:none}
+ .kv{grid-template-columns:120px 1fr}
+}
+@media (max-width:460px){.dline{grid-template-columns:48px 1fr}.dline>button,.dline>span:last-child{grid-column:1/-1}.slot{grid-template-columns:1fr}.fact{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}.top{padding:8px 10px;gap:8px}.logo .lg{height:21px}.top .hidem{display:none}.kv{grid-template-columns:1fr}.eco{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo"><svg class="lg" viewBox="0 0 401.3 82.9" role="img" aria-label="Gain Lawyers"><path fill="#fff" d="M48.1,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.3,6.4,6.3,6.4-2.3,6.4-6.3M27.5,58h8.5c.8,1.7,2.9,2.6,5.7,2.6,4.1,0,6.4-1.7,6.4-7.1v-1.6c-1.7,2.5-4.6,3.8-8,3.8-5.9,0-13.3-3.9-13.3-14.2s6.2-14.6,15-14.6,14.8,5.8,14.8,14.9v11.5c0,10.6-6.7,14.7-14.7,14.7s-12.6-3.1-14.3-9.9"/><path fill="#fff" d="M81.5,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.7,6.4,6.7,6.4-2.8,6.4-6.7M60.1,41.7c0-8.9,6.2-15,15-15s14.8,5.8,14.8,14.9v13.6h-7.8v-4.6c-1.5,3.4-4.6,5.3-8.6,5.3-6.2,0-13.4-4.6-13.4-14.3"/><rect fill="#fff" x="95.2" y="27.5" width="8.4" height="27.8"/><path fill="#fff" d="M108.8,40.9c0-9.3,5.5-14.1,13.7-14.1s13.7,4.7,13.7,14.1v14.4h-8.4v-14.4c0-4.4-2.1-6.2-5.3-6.2s-5.3,1.9-5.3,6.2v14.4h-8.4v-14.4h0Z"/><rect fill="#fff" x="151.4" y="15.4" width="8.4" height="39.9"/><path fill="#fff" d="M185.5,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.7,6.4,6.7,6.4-2.8,6.4-6.7M164.1,41.7c0-8.9,6.2-15,15-15s14.8,5.8,14.8,14.9v13.6h-7.8v-4.6c-1.5,3.4-4.6,5.3-8.6,5.3-6.2,0-13.4-4.6-13.4-14.3"/><path fill="#fff" d="M198.5,43.2v-15.6h8.4v15.6c0,3.7,1.8,5,4.3,5s4.3-1.3,4.3-5v-15.6h8.4v15.6c0,3.7,1.8,5,4.3,5s4.3-1.3,4.3-5v-15.6h8.4v15.6c0,8.9-5.2,12.9-11.9,12.9s-7.3-1.5-9.3-4.4c-2.1,2.9-5.4,4.4-9.3,4.4-6.7,0-11.9-3.9-11.9-12.9"/><path fill="#fff" d="M246.2,58h8.4c.8,1.9,2.3,2.6,5,2.6s5.3-1.7,5.3-6v-2.8c-1.6,2.4-4,3.7-6.9,3.7-5.8,0-12.1-3.9-12.1-14.1v-13.9h8.4v13.9c0,4.4,2.1,6.2,5.3,6.2s5.3-2,5.3-6.2v-13.9h8.4v26.8c0,9.7-6.2,13.5-13.8,13.5s-12-3-13.4-9.9"/><path fill="#fff" d="M298.7,38.4c-1-2.9-3.2-4.1-6.1-4.1s-5.2,1.3-6,4.1h12.1ZM277.6,41.4c0-8.4,6.2-14.6,15-14.6s14.8,6.2,14.8,14.6v2.4h-21c.7,3.3,3.1,4.7,6.2,4.7s4.2-.5,5.3-2h8.7c-1.8,5.7-7.1,9.6-14,9.6s-15-6.2-15-14.6"/><path fill="#fff" d="M311,39.5c0-8.7,5.1-12.7,12.5-12.7s12.4,4,12.5,12.8v.2h-8.4v-.2c0-3.7-1.7-4.8-4-4.8s-4,1.1-4,4.8v15.8h-8.4v-15.8l-.2-.1Z"/><path fill="#fff" d="M337.7,46.9h8.3c0,1.5,1.1,2.2,3.4,2.2s3.4-.9,3.4-2.1c0-1.9-2-2-4.6-2.4-3.8-.6-10.1-1.5-10.1-8.2s4.4-9.6,11.4-9.6,11.2,4,11.4,9h-8.2c-.2-1.3-1.3-2-3-2s-2.9,1.1-2.9,2.2c0,1.7,2,1.9,4.6,2.3,4,.6,10.1,1.6,10.1,8.2s-4.7,9.6-11.9,9.6-11.7-3.8-11.9-9.2"/><path fill="#FF8343" d="M99.4,23.9h0c-2.4,0-4.3-1.9-4.3-4.3s1.9-4.3,4.3-4.3,4.3,1.9,4.3,4.3-1.9,4.3-4.3,4.3"/><path fill="#FF8343" d="M370.6,56h0c-2.4.2-4.4-1.6-4.6-4s1.6-4.4,4-4.6c2.4-.2,4.4,1.6,4.6,4s-1.6,4.4-4,4.6"/></svg></div>
+  <span class="app">Workspace · demo</span>
+  <div class="search" aria-hidden="true">Search clients, matters, emails…</div>
+  <span class="sp"></span>
+  <button class="btn claude" id="claudeTop" title="Ask Claude. Client details are swapped for stand-ins first, then restored."><span aria-hidden="true">✦</span> Claude <span class="lk">🔒 pseudonymised</span></button>
+  <button class="btn sm hidem" id="reset" title="Start the demo again">↺ Reset</button>
+  <button class="btn o" id="play"><span aria-hidden="true">▶</span><span class="hidem">Walkthrough</span></button>
+  <div class="av hidem" title="Jeremy Roche, Gain Lawyers">JR</div>
+</header>
+<div class="shell">
+<nav class="rail" id="rail" aria-label="Workspace">
+  <button data-v="today"><span class="ic">☀</span><span>Morning desk<span class="sub">Today across the firm</span></span></button>
+  <button data-v="leads"><span class="ic">⬈</span><span>Leads<span class="sub">CRM</span></span><span class="n" id="leadN">4</span></button>
+  <button data-v="matters"><span class="ic">⚖</span><span>Matters<span class="sub">Actionstep</span></span></button>
+  <button data-v="mail"><span class="ic">✉</span><span>Mail<span class="sub">Outlook</span></span><span class="n" id="mailN">11</span></button>
+  <button data-v="portal"><span class="ic">◉</span><span>Client portal<span class="sub">What clients see</span></span></button>
+  <hr>
+  <button data-v="ai"><span class="ic">✦</span><span>Private AI<span class="sub">Claude, through the redactor</span></span></button>
+  <div class="railnote">Fictional clients and demo figures. Actionstep and Outlook screens are representations, not live connections.</div>
+</nav>
+<main>
+
+<!-- TODAY -->
+<section class="view" id="v-today">
+  <div class="vh"><div><div class="k">Monday 21 December 2026</div><h1>Good morning, Jeremy. Four things need you before lunch.</h1><p class="mut">Gain AI worked through the night across every system the firm uses. Everything below is drafted and waiting for a lawyer. Nothing has been sent.</p></div><span class="sp"></span><button class="btn sm" id="replay">↻ Replay overnight</button></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="card" id="ovCard"><div class="row"><h3 style="margin:0">Overnight run</h3><span class="sp"></span><span class="chip g" id="ovState">Finished 6:30am</span></div>
+      <p class="small mut" style="margin:2px 0 6px">Seven agents, each working in one part of Gain's systems. Click one to see its work.</p>
+      <div id="agents"></div><div class="feed" id="feed" aria-live="polite"></div></div>
+    <div class="card"><div class="row"><h3 style="margin:0">Waiting for your approval</h3><span class="sp"></span><span class="chip o" id="qN">5 items</span></div>
+      <div id="queue"></div></div>
+  </div>
+  <div style="margin-top:14px"><div class="card" id="ecoCard">
+    <div class="row"><h3 style="margin:0">One connected system</h3><span class="sp"></span><span class="chip g">● All connected</span></div>
+    <p class="small mut" style="margin:4px 0 12px">Every enquiry, email and document lands in the right place, and every AI request passes through the redactor first.</p>
+    <div class="eco">
+      <button class="node" data-go="leads"><div class="t">Website</div><div class="s">Free Claim Check, calculators</div><b data-c="9">0</b><div class="s">enquiries overnight</div></button>
+      <button class="node" data-go="leads"><div class="t">CRM</div><div class="s">Leads and follow-ups</div><b data-c="3">0</b><div class="s">qualified, 1 urgent</div></button>
+      <button class="node" data-go="matters"><div class="t">Actionstep</div><div class="s">Matters, key dates, documents</div><b data-c="412">0</b><div class="s">open matters checked</div></button>
+      <button class="node" data-go="mail"><div class="t">Outlook</div><div class="s">Email and calendar</div><b data-c="64">0</b><div class="s">emails filed to matters</div></button>
+      <button class="node" data-go="portal"><div class="t">Client portal</div><div class="s">Progress, documents, messages</div><b data-c="38">0</b><div class="s">clients updated</div></button>
+    </div>
+    <div class="flow" aria-hidden="true"></div>
+    <div class="shield"><span style="font-size:20px">🔒</span><div style="flex:1"><b>Seomantic redactor</b> <span class="mut small">sits between Gain's data and any AI model. Names, dates of birth, Medicare numbers, addresses and claim numbers are swapped for consistent stand-ins before Claude sees anything, so the context stays the same. The real details are restored inside Gain.</span></div><button class="btn sm g" data-go="ai">See how it works</button></div>
+  </div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card stat"><b data-c="31.5" data-dec="1">0</b><span>admin hours handled overnight</span></div>
+    <div class="card stat"><b data-c="612">0</b><span>pages of medical records read</span></div>
+    <div class="card stat"><b data-c="1248">0</b><span>client details swapped for stand-ins before AI</span></div>
+    <div class="card stat"><b data-c="4">0</b><span>minutes to first contact (was about 3 hours)</span></div>
+  </div>
+  <div class="demo" style="margin-top:6px">Demo figures</div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="card" id="calCard"><div class="row"><h3 style="margin:0">Today in Outlook</h3><span class="sp"></span><span class="chip b">Calendar</span></div><p class="small mut" style="margin:2px 0 4px">Prep time is blocked out automatically, with the papers already gathered.</p><div id="sched"></div></div>
+    <div class="card"><h3>Caught overnight</h3>
+      <div class="steps" id="caught"></div>
+      <button class="btn sm" style="margin-top:10px" data-go="matters" data-act="scan">Open the key dates check</button>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>How it works</h3><div class="how" style="margin-top:6px">
+    <p class="small"><b>You decide everything</b><span class="mut">Gain AI prepares drafts, summaries and suggestions. Nothing goes to a client, insurer or court until a lawyer approves it.</span></p>
+    <p class="small"><b>Every fact has a source</b><span class="mut">Each summary, date and figure links back to the page it came from, so it can be checked in one click.</span></p>
+    <p class="small"><b>Queensland rules built in</b><span class="mut">CTP, Nominal Defendant, WorkCover and PIPA time limits are checked on every matter, every night.</span></p>
+    <p class="small"><b>Private by design</b><span class="mut">Any request to Claude goes through the Seomantic redactor first, and every request is logged.</span></p>
+  </div></div>
+</section>
+
+<!-- LEADS -->
+<section class="view" id="v-leads">
+  <div class="vh"><div><div class="k">CRM</div><h1>Leads</h1><p class="mut">Every enquiry from the website, phone and referrers, triaged by Gain AI before anyone opens it.</p></div><span class="sp"></span>
+    <div class="row small"><span class="chip o" id="leadCount">4 to decide</span><span class="chip">Free Claim Check 11</span><span class="chip">Phone 6</span><span class="chip">Google 4</span><span class="chip">Referral 3</span><span class="demo">this week</span></div></div>
+  <div class="kan" id="kan"></div>
+  <div class="ld" id="leadDetail"></div>
+</section>
+
+<!-- MATTERS -->
+<section class="view" id="v-matters">
+  <div id="mList">
+  <div class="vh"><div><div class="k">Actionstep</div><h1>Matters</h1><p class="mut">Open personal injury matters. Gain AI reads each file and checks its key dates against Queensland time limits.</p></div><span class="sp"></span>
+    <button class="btn o" id="scan">Check key dates on all 412 matters</button></div>
+  <div class="card" id="scanCard" hidden><div class="row"><b id="scanTxt">Checking…</b><span class="sp"></span><span class="mut small" id="scanCount">0 / 412</span></div><div class="range" style="margin:10px 0 0"><div class="band" id="scanBar" style="left:0;width:0"></div></div></div>
+  <div class="card tw" style="margin-top:14px;padding:6px 10px"><table id="mtab"><thead><tr><th>Matter</th><th>Client</th><th>Type</th><th>Current step</th><th>Next key date</th><th></th></tr></thead><tbody></tbody></table></div>
+  <div class="grid" style="grid-template-columns:2fr 1fr;margin-top:14px;align-items:start" id="dWrap">
+    <div class="card" id="dCard"><div class="row"><h3 style="margin:0">Critical dates</h3><span class="sp"></span><span class="chip">Next 90 days</span></div>
+      <p class="small mut" style="margin:2px 0 10px">Gain AI works out which time limit applies to each matter and uses the earliest one, so a 1-month rule never hides behind a 9-month one.</p>
+      <div class="row dfilt" id="dfilt"></div>
+      <div style="display:grid;gap:8px;margin-top:10px" id="dlist"></div>
+      <div id="ddraft" hidden style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><div class="row"><b id="ddt">Draft</b><span class="sp"></span><span class="chip">Not sent</span></div><div class="draft" id="ddx" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="btn sm o" id="ddok">Approve</button><button class="btn sm" id="ddedit">Edit</button><button class="btn sm" id="ddclose">Close</button><span class="small mut" id="ddmsg"></span></div></div>
+      <p class="tiny mut" style="margin-top:10px">Colour key: red is 7 days or fewer, amber is 8 to 21 days. Illustrative dates. Always check against the legislation before relying on one.</p></div>
+    <div class="card"><h3>Queensland time limits checked</h3><div class="rules">
+      <div><span>CTP claim notice</span><span>9 months from the accident, or 1 month after first seeing a lawyer, whichever is earlier</span></div>
+      <div><span>Nominal Defendant, vehicle not identified</span><span>3 months from the accident</span></div>
+      <div><span>WorkCover application</span><span>6 months</span></div>
+      <div><span>Review by the Regulator</span><span>3 months from the decision</span></div>
+      <div><span>PIPA notice of claim</span><span>9 months, or 1 month after first seeing a lawyer</span></div>
+      <div><span>Court proceedings</span><span>3 years, or to age 21 for a child</span></div></div></div>
+  </div>
+  <div class="card" id="recCard" style="margin-top:14px"><div class="row"><h3 style="margin:0">New records filed overnight</h3><span class="sp"></span><span class="chip o" id="recN">4 to review</span><span class="chip g" id="entN">0 added to chronologies</span></div>
+    <p class="small mut" style="margin:2px 0 0">Each record is summarised, and the entries it suggests for the chronology link back to the page. Click a source to see it.</p><div id="recs"></div></div>
+  </div>
+  <div id="mView" hidden></div>
+</section>
+
+<!-- MAIL -->
+<section class="view" id="v-mail">
+  <div class="vh"><div><div class="k">Outlook</div><h1>Mail</h1><p class="mut">The Gain AI panel sits inside Outlook. It files each email to its Actionstep matter, finds key dates and drafts the reply.</p></div></div>
+  <div class="ol">
+    <div class="olbar"><b>Outlook</b><span class="mut">jeremy.roche@gain-demo.example</span><span class="sp"></span><span id="ibx" class="row"></span><span class="chip b" id="filedN">58 of 64 filed automatically</span></div>
+    <div class="fold"><div class="on">Inbox <span id="inN">11</span></div><div>Filed by Gain AI <span>58</span></div><div>Drafts <span id="draftN">0</span></div><div>Sent</div><div>Archive</div></div>
+    <div class="mlist" id="mlist"></div>
+    <div class="read" id="read"><p class="mut">Pick an email.</p></div>
+    <div class="addin" id="addin"><h4>✦ Gain AI</h4><p class="small mut">Open an email to see what Gain AI does with it.</p></div>
+  </div>
+</section>
+
+<!-- PORTAL -->
+<section class="view" id="v-portal">
+  <div class="vh"><div><div class="k">Client portal</div><h1>What Daniel sees</h1><p class="mut">Clients follow their claim in plain English. Updates come from the Actionstep matter, and a lawyer approves anything new before it appears.</p></div></div>
+  <div class="grid g2" style="align-items:start">
+    <div class="phone" id="phone">
+      <div class="ph"><div class="logo"><svg class="lg" viewBox="0 0 401.3 82.9" role="img" aria-label="Gain Lawyers"><path fill="#fff" d="M48.1,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.3,6.4,6.3,6.4-2.3,6.4-6.3M27.5,58h8.5c.8,1.7,2.9,2.6,5.7,2.6,4.1,0,6.4-1.7,6.4-7.1v-1.6c-1.7,2.5-4.6,3.8-8,3.8-5.9,0-13.3-3.9-13.3-14.2s6.2-14.6,15-14.6,14.8,5.8,14.8,14.9v11.5c0,10.6-6.7,14.7-14.7,14.7s-12.6-3.1-14.3-9.9"/><path fill="#fff" d="M81.5,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.7,6.4,6.7,6.4-2.8,6.4-6.7M60.1,41.7c0-8.9,6.2-15,15-15s14.8,5.8,14.8,14.9v13.6h-7.8v-4.6c-1.5,3.4-4.6,5.3-8.6,5.3-6.2,0-13.4-4.6-13.4-14.3"/><rect fill="#fff" x="95.2" y="27.5" width="8.4" height="27.8"/><path fill="#fff" d="M108.8,40.9c0-9.3,5.5-14.1,13.7-14.1s13.7,4.7,13.7,14.1v14.4h-8.4v-14.4c0-4.4-2.1-6.2-5.3-6.2s-5.3,1.9-5.3,6.2v14.4h-8.4v-14.4h0Z"/><rect fill="#fff" x="151.4" y="15.4" width="8.4" height="39.9"/><path fill="#fff" d="M185.5,41.4c0-4-2.6-6.7-6.4-6.7s-6.4,2.8-6.4,6.7,2.6,6.7,6.4,6.7,6.4-2.8,6.4-6.7M164.1,41.7c0-8.9,6.2-15,15-15s14.8,5.8,14.8,14.9v13.6h-7.8v-4.6c-1.5,3.4-4.6,5.3-8.6,5.3-6.2,0-13.4-4.6-13.4-14.3"/><path fill="#fff" d="M198.5,43.2v-15.6h8.4v15.6c0,3.7,1.8,5,4.3,5s4.3-1.3,4.3-5v-15.6h8.4v15.6c0,3.7,1.8,5,4.3,5s4.3-1.3,4.3-5v-15.6h8.4v15.6c0,8.9-5.2,12.9-11.9,12.9s-7.3-1.5-9.3-4.4c-2.1,2.9-5.4,4.4-9.3,4.4-6.7,0-11.9-3.9-11.9-12.9"/><path fill="#fff" d="M246.2,58h8.4c.8,1.9,2.3,2.6,5,2.6s5.3-1.7,5.3-6v-2.8c-1.6,2.4-4,3.7-6.9,3.7-5.8,0-12.1-3.9-12.1-14.1v-13.9h8.4v13.9c0,4.4,2.1,6.2,5.3,6.2s5.3-2,5.3-6.2v-13.9h8.4v26.8c0,9.7-6.2,13.5-13.8,13.5s-12-3-13.4-9.9"/><path fill="#fff" d="M298.7,38.4c-1-2.9-3.2-4.1-6.1-4.1s-5.2,1.3-6,4.1h12.1ZM277.6,41.4c0-8.4,6.2-14.6,15-14.6s14.8,6.2,14.8,14.6v2.4h-21c.7,3.3,3.1,4.7,6.2,4.7s4.2-.5,5.3-2h8.7c-1.8,5.7-7.1,9.6-14,9.6s-15-6.2-15-14.6"/><path fill="#fff" d="M311,39.5c0-8.7,5.1-12.7,12.5-12.7s12.4,4,12.5,12.8v.2h-8.4v-.2c0-3.7-1.7-4.8-4-4.8s-4,1.1-4,4.8v15.8h-8.4v-15.8l-.2-.1Z"/><path fill="#fff" d="M337.7,46.9h8.3c0,1.5,1.1,2.2,3.4,2.2s3.4-.9,3.4-2.1c0-1.9-2-2-4.6-2.4-3.8-.6-10.1-1.5-10.1-8.2s4.4-9.6,11.4-9.6,11.2,4,11.4,9h-8.2c-.2-1.3-1.3-2-3-2s-2.9,1.1-2.9,2.2c0,1.7,2,1.9,4.6,2.3,4,.6,10.1,1.6,10.1,8.2s-4.7,9.6-11.9,9.6-11.7-3.8-11.9-9.2"/><path fill="#FF8343" d="M99.4,23.9h0c-2.4,0-4.3-1.9-4.3-4.3s1.9-4.3,4.3-4.3,4.3,1.9,4.3,4.3-1.9,4.3-4.3,4.3"/><path fill="#FF8343" d="M370.6,56h0c-2.4.2-4.4-1.6-4.6-4s1.6-4.4,4-4.6c2.4-.2,4.4,1.6,4.6,4s-1.6,4.4-4,4.6"/></svg></div><div style="margin-top:8px;font-weight:600">Hi Daniel</div><div class="small" style="opacity:.85">Your car accident claim · Jeremy Roche is your lawyer</div></div>
+      <div class="pb">
+        <div class="pc"><h3>Where your claim is up to</h3><div class="vs" id="pSteps"></div></div>
+        <div class="pc" id="pIme"><h3>Coming up</h3><p class="mut">Nothing new yet.</p></div>
+        <div class="pc"><h3>Costs you've paid</h3><p class="mut small">Add receipts for medicine, treatment and travel. They go on your claim.</p><div id="rcpts" class="small" style="margin:8px 0"></div><button class="btn sm o" id="upload">Add a receipt</button></div>
+        <div class="pc"><h3>Ask us</h3><div class="chat" id="chat"></div><div class="row" style="margin-top:8px"><button class="btn sm" data-ask="pay">When will I get paid?</button><button class="btn sm" data-ask="ime">What is the appointment?</button></div></div>
+        <p class="tiny mut" style="text-align:center">Gain Lawyers · for the life ahead.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Behind the portal</h3><div class="steps" id="pBehind"><div class="step"><span class="spin ok"></span><div>Progress steps come straight from the Actionstep matter, rewritten in plain English.</div></div><div class="step"><span class="spin ok"></span><div>Receipts are read, checked and added to the claim's list of expenses for the lawyer to confirm.</div></div><div class="step"><span class="spin ok"></span><div>The assistant only answers from what the lawyer has approved. Anything that needs advice goes to the lawyer.</div></div></div></div>
+      <div class="card" id="pApprove"><h3>Waiting for Jeremy's approval</h3><p class="mut small" id="pApproveTxt">Open the medico-legal appointment email in Mail to see this fill in.</p></div>
+      <div class="card" id="cuCard"><div class="row"><h3 style="margin:0">Client updates due</h3><span class="sp"></span><span class="chip o" id="cuN">3 to review</span></div><p class="small mut" style="margin:2px 0 8px">Gain AI spots clients who haven't heard from Gain for a while and drafts an update from the matter. Approved updates appear in their portal.</p><div id="cupd"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE AI -->
+<section class="view" id="v-ai">
+  <div class="vh"><div><div class="k">Private AI</div><h1>Use Claude without sending client details</h1><p class="mut">The Seomantic redactor swaps names, dates of birth, Medicare numbers, addresses and claim numbers for consistent stand-ins before anything leaves Gain. The same person always gets the same stand-in, so Claude still understands the case. When the answer comes back, the real details are restored inside Gain.</p></div></div>
+  <div class="card">
+    <div class="row"><b class="small">Try a task:</b><span id="presets" class="row"></span></div>
+    <div class="row" style="margin-top:10px"><b class="small">Always swapped:</b><div class="pol" id="pol"></div></div>
+  </div>
+  <div class="arrowline" aria-hidden="true"><span class="pill" id="pl1">1 You write</span>→<span class="pill" id="pl2">2 Redactor swaps in stand-ins</span>→<span class="pill" id="pl3">3 Claude answers using the stand-ins</span>→<span class="pill" id="pl4">4 Real details restored at Gain</span></div>
+  <div class="pipe">
+    <div class="pane"><div class="ph2">✎ What you write <span class="sp"></span><span class="chip">stays at Gain</span></div><div class="pbd" style="padding:6px 12px"><textarea class="inp" id="prompt" aria-label="Your request to Claude"></textarea></div></div>
+    <div class="pane mid"><div class="ph2">🔒 Redactor <span class="sp"></span><span id="redN" class="chip g">0 swapped</span></div><div class="pbd" id="redOut"></div></div>
+    <div class="pane out"><div class="ph2">✦ What Claude receives <span class="sp"></span><span class="chip b">stand-ins only</span></div><div class="pbd" id="sent"></div></div>
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn o" id="runAi">Send to Claude through the redactor</button><span class="mut small" id="aiMsg"></span></div>
+  <div class="grid g2" style="margin-top:14px;align-items:start">
+    <div class="card"><div class="row"><h3 style="margin:0">Claude's answer</h3><span class="sp"></span><button class="tog" id="reid" role="switch" aria-checked="true"><i></i><span class="small">Restore real details (only at Gain)</span></button></div><div class="draft" id="ans" style="margin-top:10px;background:var(--card)"></div></div>
+    <div class="grid">
+      <div class="card"><h3>Kept inside Gain</h3><p class="small mut" style="margin-bottom:6px">The key that links each stand-in to the real detail never leaves Gain's systems.</p><div class="vault" id="vault"><span class="mut small">Empty until you send.</span></div></div>
+      <div class="card"><h3>Without the redactor</h3><div class="warn" id="noRed">Pasting this into a public AI chat would send <b id="leakN">0</b> client identifiers outside the firm, with no record of who sent them.</div></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px"><div class="row"><h3 style="margin:0">Audit log</h3><span class="sp"></span><span class="chip g">Every request recorded</span></div>
+    <div class="tw"><table id="audit"><thead><tr><th>Time</th><th>Who</th><th>Matter</th><th>Task</th><th>Swapped</th><th>Model</th><th>Outcome</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="card" style="margin-top:14px" id="flowCard"><h3>How client data moves</h3><div class="dflow" style="margin-top:8px">
+    <div><b>Gain's systems</b>Outlook, Actionstep, the CRM and the client portal</div><div class="ar">→</div>
+    <div><b>Gain AI, inside Gain</b>Files emails, checks dates, reads records, drafts replies</div><div class="ar">→</div>
+    <div style="background:var(--gl);border-color:var(--g3)"><b>🔒 Seomantic redactor</b>Swaps names, dates of birth, Medicare numbers, addresses and claim numbers for consistent stand-ins</div><div class="ar">→</div>
+    <div><b>Claude</b>Sees only the stand-ins, so the case still makes sense. The answer comes back, the redactor restores the real details at Gain, and a lawyer approves it.</div></div>
+    <p class="small mut" style="margin-top:8px">Gain chooses where each step runs. A model hosted on Gain's own servers can sit in the same place as Claude.</p></div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><h3>Confidentiality</h3><p class="small mut">Supports a solicitor's duty to keep client information confidential (rule 9 of the Australian Solicitors' Conduct Rules). Client identifiers stay inside the firm.</p></div>
+    <div class="card"><h3>Privacy</h3><p class="small mut">Health information is sensitive information under the Privacy Act 1988. The redactor and the audit log show what was shared, when and by whom.</p></div>
+    <div class="card"><h3>Control</h3><p class="small mut">Gain chooses which AI models are allowed, who can use them and which details are always swapped for stand-ins. A lawyer approves every output before it is used.</p></div>
+  </div>
+</section>
+
+<div class="foot">Demo for Gain Lawyers prepared by Seomantic. All clients, insurers, providers and figures are fictional or illustrative. Queensland time limits are shown as they apply in the scenarios. Claude is made by Anthropic.</div>
+</main>
+</div>
+
+<div class="tour" id="tour" role="region" aria-label="Walkthrough"><div class="num" id="tn">1</div><p id="tt"></p><button class="btn sm" id="tb">Back</button><button class="btn sm o" id="tx">Next</button><button class="btn sm" id="te" aria-label="End walkthrough">✕</button></div>
+<button class="btn o askbtn" id="askbtn">✦ Ask Gain AI</button>
+<aside class="askd" id="askd" aria-label="Ask Gain AI"><header><div style="flex:1"><b>Ask Gain AI</b><div class="tiny" style="opacity:.85">Answers from this demo's example files. Client details go through the redactor.</div></div><button class="btn sm" id="askx">Close</button></header>
+  <div class="log" id="alog"><p class="mut small">Ask about a client, a deadline, a document or what a claim is worth.</p><div class="sugg" id="sugg"></div></div>
+  <form id="askf"><label for="askq" class="tiny mut" style="position:absolute;left:-9999px">Your question</label><input id="askq" placeholder="e.g. What is urgent today?" autocomplete="off"><button class="btn o" type="submit">Ask</button></form></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="card"><div class="row"><b id="mt"></b><span class="sp"></span><button class="btn sm" id="mx">Close</button></div><div id="mp" style="margin-top:12px;font-size:14px;line-height:1.6"></div></div></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let speed=reduce?0:1;
+const T={};const start=k=>T[k]=(T[k]||0)+1;const alive=(k,id)=>T[k]===id;
+const wait=ms=>new Promise(r=>setTimeout(r,ms*speed));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'$'+Math.round(n).toLocaleString('en-AU');
+const scrollTo_=el=>{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:speed?'smooth':'auto',block:'start'})};
+async function type(el,text,cps=110,k,id){
+  el.textContent='';el.classList.add('typing');
+  if(!speed){el.textContent=text;el.classList.remove('typing');return}
+  const step=Math.max(1,Math.round(cps/30));
+  for(let i=0;i<text.length;i+=step){if(k&&!alive(k,id)){el.textContent=text;el.classList.remove('typing');return}el.textContent=text.slice(0,i+step);await new Promise(r=>setTimeout(r,33))}
+  el.classList.remove('typing');
+}
+function count(el,to,ms=900,fmt=v=>Math.round(v).toLocaleString('en-AU')){
+  const from=parseFloat(el.dataset.v||0);el.dataset.v=to;
+  if(!speed){el.textContent=fmt(to);return}
+  const t0=performance.now();
+  const f=t=>{const k=Math.min(1,(t-t0)/ms),e=1-(1-k)**3;el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+async function stepLine(box,html,ms=550){const d=document.createElement('div');d.className='step';d.innerHTML='<span class="spin"></span><div>'+html+'</div>';box.appendChild(d);await wait(ms);d.firstChild.classList.add('ok');return d}
+
+/* ---------- routing ---------- */
+const views=['today','leads','matters','mail','portal','ai'];
+let cur='';
+function show(v){
+  if(!views.includes(v))v='today';
+  cur=v;
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#rail button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v);
+  window.scrollTo({top:0,behavior:'auto'});
+  if(v==='today')buildToday();
+  if(v==='leads'&&!$('leadDetail').innerHTML)openLead('hollis');
+  if(v==='mail'&&!$('read').dataset.id)openMail(mails[0].id);
+  if(v==='ai'&&!$('prompt').value)setPreset(0);
+}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(!g)return;
+  show(g.dataset.go);
+  if(g.dataset.act==='scan')runScan();
+  if(g.dataset.lead)openLead(g.dataset.lead);
+  if(g.dataset.matter)openMatter(g.dataset.matter,g.dataset.tab);
+  if(g.dataset.mail)openMail(g.dataset.mail);
+});
+
+/* ---------- today ---------- */
+const queue=[
+  ['r','Call back Tegan Hollis by 9:30am','Free Claim Check at 6:42am, then she rang at 7:58am and Gain AI took the call. Hit and run, so her claim notice is due Thu 7 Jan 2027.','leads','data-lead="hollis"','Open lead'],
+  ['r','Approve the claim notice for T. Bianchi','Due Thu 24 Dec under the 1-month rule. The diary had March.','matters','data-act="scan"','See why'],
+  ['a','Review the reply to Northgate Mutual','D. Kowalski. Payslips and the orthopaedic report, due Thu 24 Dec.','mail','data-mail="ngm"','Open email'],
+  ['a','Check the medical chronology','D. Kowalski. 214 pages read, 3 points flagged.','matters','data-matter="10377" data-tab="docs"','Open matter'],
+  ['','Approve 4 client portal updates','Including Daniel\'s specialist appointment on Tue 12 Jan.','mail','data-mail="ime"','Open']];
+const caught=[
+  '<b>T. Bianchi:</b> first met Gain on 24 Nov, so the CTP claim notice is due Thu 24 Dec, not in March.',
+  '<b>H. Doyle:</b> the 3-year limit ends Thu 21 Jan 2027 and the pre-court steps aren\'t finished.',
+  '<b>R. Patel:</b> the WorkCover application must be lodged within 6 months. That ends on Christmas Day, so lodge by Thu 24 Dec.',
+  '<b>D. Kowalski:</b> ED notes say left shoulder, every later record says right.'];
+const agents=[
+  ['Mail agent','emails filed to matters',64,'mail'],['Drafting agent','replies drafted',9,'mail'],['Records agent','pages of records read',612,'matters'],
+  ['Key dates agent','matters checked',412,'scan'],['Intake agent','enquiries screened',9,'leads'],['Calendar agent','clash found, fix ready',1,'cal'],['Client updates agent','updates drafted',3,'portal']];
+const feedLines=[
+  ['Key dates agent','T. Bianchi first met Gain on 24 Nov, so the CTP claim notice is due 24 Dec, not in March'],
+  ['Records agent','Kowalski: ED notes say left shoulder, GP says right. Flagged'],
+  ['Mail agent','Northgate Mutual wants payslips and an orthopaedic report by 24 Dec. Filed to Matter 10377'],
+  ['Key dates agent','H. Doyle: 3-year limit ends 21 Jan 2027 and the compulsory conference hasn\'t been held'],
+  ['Drafting agent','Reply to Northgate Mutual drafted, formal tone'],
+  ['Calendar agent','Wednesday clash: Tran client meeting overlaps the Hollis signing. Fix suggested'],
+  ['Intake agent','Web enquiry from R. Abara screened: CTP, Bruce Highway crash. Call booked 11:00am'],
+  ['Client updates agent','Mei Lin Tran hasn\'t had an update for 22 days. Update drafted'],
+  ['Records agent','Kowalski: surgeon recommends arthroscopy, p.188. Passed to the damages schedule']];
+function drawAgents(done){
+  $('agents').innerHTML=agents.map((a,i)=>`<button class="agent" data-ag="${a[3]}"><span class="spin${done?' ok':''}" id="as${i}"></span><span><b>${a[0]}</b></span><span class="st" id="at${i}">${done?a[2].toLocaleString('en-AU'):0} ${a[1]}</span><span class="bar"><i id="ab${i}" style="width:${done?100:0}%"></i></span></button>`).join('');
+  if(done)$('feed').innerHTML=feedLines.slice().reverse().map(f=>`<div><b>${f[0]}</b> · ${esc(f[1])}</div>`).join('');
+}
+async function runOvernight(){
+  const id=start('ov');drawAgents(false);$('feed').innerHTML='';$('ovState').textContent='Running';$('ovState').className='chip o';
+  const steps=27;
+  for(let s=1;s<=steps;s++){
+    if(!alive('ov',id))return;
+    agents.forEach((a,i)=>{const k=Math.min(1,s/(steps-i*2));$('ab'+i).style.width=k*100+'%';$('at'+i).textContent=Math.round(a[2]*k).toLocaleString('en-AU')+' '+a[1];if(k>=1)$('as'+i).classList.add('ok')});
+    if(s%3===0&&feedLines[s/3-1]){const f=feedLines[s/3-1];$('feed').insertAdjacentHTML('afterbegin',`<div><b>${f[0]}</b> · ${esc(f[1])}</div>`)}
+    await wait(240);
+  }
+  drawAgents(true);$('ovState').textContent='Finished 6:30am';$('ovState').className='chip g';
+}
+$('replay').onclick=runOvernight;
+$('agents').addEventListener('click',e=>{const b=e.target.closest('[data-ag]');if(!b)return;const g=b.dataset.ag;
+  if(g==='scan'){show('matters');runScan()}else if(g==='cal'){scrollTo_($('calCard'));glow('calCard')}else show(g)});
+let clashFixed=false;
+function drawSched(){
+  const s=[
+    ['8:30 - 9:00am','Prep: Kowalski file review','Chronology, damages schedule and the insurer\'s request gathered.',1],
+    ['9:30 - 10:00am','Call back: Tegan Hollis','Gain AI took her call at 7:58am. Claim notice ready to check.'],
+    ['11:00 - 11:30am','Intake call: Ruth Abara (web enquiry)','Pre-screened: CTP, Bruce Highway crash. Claim notice due within 1 month of this call.'],
+    ['1:30 - 2:00pm','Prep: Tran compulsory conference','Medicare notice of past benefits added to the settlement figures.',1],
+    ['2:00 - 3:00pm','File review: D. Kowalski','Decide on the surgery evidence before replying to the insurer.'],
+    ['4:00 - 4:30pm','Approve drafts','Nine drafts and three client updates waiting.',1]];
+  $('sched').innerHTML=s.map(x=>`<div class="slot${x[3]?' prep':''}"><span class="t">${x[0]}</span><div class="cal"><b>${esc(x[1])}</b>${x[3]?' <span class="chip g">Prep, blocked by Gain AI</span>':''}<div class="small mut">${esc(x[2])}</div></div></div>`).join('')+
+  (clashFixed?`<div class="slot moved"><span class="t">Wed 23 Dec</span><div><b>Client meeting with M. Tran moved to 2:00pm</b><div class="small mut">Accepted. A new time is ready to offer Mei Lin in her portal. Demo: nothing was sent.</div></div></div>`:
+  `<div class="slot clash"><span class="t">Wed 23 Dec</span><div><b>Clash: client meeting with M. Tran (11:00am) overlaps Tegan Hollis signing her claim notice</b><div class="small mut">Suggested fix: move the Tran meeting to 2:00pm, which is free for Jeremy and for Mei Lin's usual times.</div><button class="btn sm o" id="fix" style="margin-top:8px">Accept the fix</button></div></div>`);
+}
+$('sched').addEventListener('click',e=>{if(e.target.id==='fix'){clashFixed=true;drawSched()}});
+let todayBuilt=false;
+async function buildToday(){
+  document.querySelectorAll('#v-today [data-c]').forEach(el=>{const d=+el.dataset.dec||0;count(el,+el.dataset.c,1200,v=>d?v.toFixed(d):Math.round(v).toLocaleString('en-AU'))});
+  if(todayBuilt)return;todayBuilt=true;
+  $('queue').innerHTML=queue.map((q,i)=>`<div class="q" id="q${i}"><span class="pri ${q[0]}"></span><div class="w"><b>${esc(q[1])}</b><span class="small mut">${esc(q[2])}</span></div><button class="btn sm" data-go="${q[3]}" ${q[4]}>${q[5]}</button></div>`).join('');
+  drawSched();runOvernight();
+  const id=start('today');
+  for(const c of caught){if(!alive('today',id))return;await stepLine($('caught'),c,450)}
+}
+$('reset').onclick=()=>{history.replaceState(null,'','#today');location.reload()};
+
+/* ---------- leads (CRM) ---------- */
+const cols=['New enquiry','Contacted','Claim check call booked','Costs agreement sent','Signed'];
+const leads=[
+  {id:'hollis',n:'Tegan Hollis',c:0,t:'Motor vehicle',src:'Free Claim Check, then a call',when:'7:58am',sc:92,tag:['r','Notice due 7 Jan']},
+  {id:'abara',n:'Ruth Abara',c:0,t:'Motor vehicle',src:'Web form',when:'Sun 11:42pm',sc:84,tag:['a','Call booked 11:00am'],
+   d:{scheme:'CTP (Motor Accident Insurance Act)',inj:'Neck and shoulder strain. Physio started. Two weeks off work.',dates:'Crash 2 Nov 2026, Bruce Highway near Caboolture',risk:['a','Medium'],riskT:'The claim notice is due within 1 month of first meeting a lawyer, so it should go in soon after today\'s call. Otherwise the 9-month date is 2 Aug 2027.',next:'Take the 11:00am intake call and prepare the claim notice the same day.'}},
+  {id:'raman',n:'Priya Raman',c:0,t:'Work injury',src:'Phone',when:'7:10am',sc:78,tag:['a','WorkCover: lodge within 6 months'],
+   d:{scheme:'WorkCover Queensland',inj:'Lower back injury lifting stock at a Rocklea warehouse. GP visit, 2 weeks off work.',dates:'Injury 2 Dec 2026',risk:['g','Low'],riskT:'The application to WorkCover is due within 6 months, by 2 Jun 2027. Lodging early gets weekly payments started.',next:'Book a claim check call. Ask her employer for the incident report.'}},
+  {id:'fitz',n:'Owen Fitz',c:0,t:'Public place',src:'Google',when:'Sun 11:48pm',sc:41,tag:['','Needs more detail'],
+   d:{scheme:'Public liability (PIPA)',inj:'Slipped on a wet floor at a Chermside shopping centre. Sprained ankle, no treatment yet.',dates:'Incident 14 Nov 2026',risk:['g','Low'],riskT:'A PIPA notice of claim is generally due within 9 months, or 1 month after first seeing a lawyer if that is earlier.',next:'Ask for photos, the centre\'s incident report and any treatment. Low value on what is known now.'}},
+  {id:'b1',n:'Carla Mendes',c:1,t:'Medical treatment',src:'Referral',when:'Fri',sc:70},
+  {id:'b2',n:'Ahmed Siddiqui',c:1,t:'Motor vehicle',src:'Free Claim Check',when:'Fri',sc:84},
+  {id:'b3',n:'Ruby Tane',c:2,t:'Work injury',src:'Phone',when:'Thu',sc:81},
+  {id:'b4',n:'George Pappas',c:2,t:'TPD or super',src:'Free Claim Check',when:'Thu',sc:66},
+  {id:'b5',n:'Lena Hoffmann',c:3,t:'Motor vehicle',src:'Google',when:'Wed',sc:88},
+  {id:'b6',n:'Marcus Webb',c:4,t:'Work injury',src:'Referral',when:'Tue',sc:90}];
+const more=[0,3,2,2,1];
+const decided={};
+function drawKan(){
+  $('kan').innerHTML=cols.map((c,i)=>{const ls=leads.filter(l=>l.c===i);return `<div class="col"><h4><span>${c}</span><span class="mut">${ls.length+more[i]}</span></h4>${ls.map(l=>`<button class="lead${l.id===selLead?' sel':''}${l.moved?' new':''}" data-l="${l.id}"><b>${esc(l.n)}</b><span class="mut">${l.t} · ${l.src} · ${l.when}</span><div class="row" style="margin-top:5px"><span class="score">${l.sc}</span><span class="tiny mut">AI score</span>${l.tag?`<span class="chip ${l.tag[0]}">${esc(l.tag[1])}</span>`:''}</div></button>`).join('')}${more[i]?`<span class="tiny mut">+${more[i]} more</span>`:''}</div>`}).join('');
+  leads.forEach(l=>l.moved=0);
+  const acc=Object.values(decided).filter(v=>v==='a').length+(convertState>0?1:0),dec=Object.values(decided).filter(v=>v==='d').length;
+  const todo=4-acc-dec;
+  if($('leadCount'))$('leadCount').textContent=`${todo} to decide · ${acc} accepted · ${dec} declined`;
+  if($('leadN'))$('leadN').textContent=todo;
+}
+let selLead='';
+$('kan').addEventListener('click',e=>{const b=e.target.closest('.lead');if(b)openLead(b.dataset.l)});
+const fcc=[['Claim type','Motor vehicle'],['Date and place','7 Oct 2026, Logan Road, Mount Gravatt QLD'],['How it happened','"I was stopped at the lights and a white ute hit me from behind. He drove off. My daughter Mila (6) was in the back seat."'],['Injuries and treatment','Neck and right shoulder pain, headaches. Southside Hospital ED that night, then GP and physio.'],['Work and income','Dental nurse. Off 4 weeks, now on reduced hours.'],['Claims already made','Reported to Policelink. No claim lodged yet.']];
+const triage=[
+  'Read the Free Claim Check answers and the Policelink reference.',
+  '<b>Scheme:</b> CTP. The other vehicle wasn\'t identified, so the claim is against the <b>Nominal Defendant</b>.',
+  '<b>Time limit:</b> for an unidentified vehicle the Notice of Accident Claim is due within 3 months of the accident: <b>Thu 7 Jan 2027, 17 days away.</b> Diarised.',
+  '<b>Second claimant:</b> Mila, 6, was in the car. She has her own claim. MAIC asks for children\'s claims to be lodged as soon as possible.',
+  '<b>First view:</b> strong. Hit from behind while stopped, police report made, hospital the same night, time off work. Main risk: the search for the driver must be done properly.',
+  '<b>Assigned:</b> Jeremy Roche, call back by 9:30am. Call notes, a draft text and the claim notice are ready.'];
+const script=`Opening: thank Tegan for using the Free Claim Check and for calling, and check she and Mila are OK.
+
+1. Confirm the accident: 7 Oct 2026, about 5:40pm, Logan Road at Mount Gravatt, stopped at lights, hit from behind.
+2. The other driver: any part of the plate, the ute's colour and make, witnesses, dashcam. Ask what she has done to find the driver. The Nominal Defendant needs a proper search.
+3. Treatment so far: Southside Hospital ED, GP, physio. Any scans?
+4. Work: dental nurse, 4 weeks off, now reduced hours. Payslips.
+5. Mila: any injury, any treatment, who her GP is.
+6. Explain: the claim notice is due by 7 Jan 2027. We'll prepare it so she only needs to check and sign it.
+7. Costs: explain No Win No Fee. Send the costs agreement to sign online today.`;
+const smsBefore=`Hi Tegan, thanks for using our Free Claim Check this morning. Jeremy Roche from Gain Lawyers will call you before 9:30am.
+
+Because the other driver wasn't identified, your claim notice needs to be lodged by 7 January. We'll prepare it for you.
+
+Please keep your receipts, your Policelink reference and any photos of the car.`;
+const smsAfter=`Hi Tegan, thanks for calling Gain Lawyers this morning. Here is what happens next:
+
+1. Jeremy Roche will call you before 9:30am today.
+2. Because the other driver wasn't identified, your claim notice has to reach the Nominal Defendant by 7 January. We've already filled in most of it.
+3. Please keep any receipts, your Policelink reference and photos of the car.
+
+You don't need to pay anything upfront. Talk soon.`;
+const noac=[['Claimant','Tegan Hollis'],['Claim against','Nominal Defendant (unidentified vehicle)'],['Accident','7 Oct 2026, about 5:40pm, Logan Road, Mount Gravatt QLD'],['What happened','Stationary at lights, struck from behind. Other driver left the scene.'],['Other vehicle','White utility, plate beginning "7"'],['Police','Reported to Policelink, 7 Oct 2026'],['Injuries','Neck, right shoulder, headaches'],['Treatment','Southside Hospital ED, GP, physiotherapy'],['Occupation','Dental nurse'],['Search for the vehicle','Needs Tegan: what she has done so far',1],['Medicare and Centrelink','Needs Tegan',1],['Signature','Tegan signs',1]];
+const todos=[['Send CCTV preservation requests to 2 businesses near the intersection','Today'],['Request Southside Hospital ED records and GP notes','Today'],['Book Tegan in to sign the claim notice','By Wed 23 Dec'],['Open a linked file for Mila (child passenger)','Today'],['Diary: notice due 7 Jan 2027, reminders 28 Dec, 4 Jan','Done']];
+/* live intake call */
+const factKeys=[['caller','Caller'],['date','Accident'],['place','Where'],['what','What happened'],['veh','Other vehicle'],['police','Police'],['inj','Injuries'],['treat','Treatment'],['work','Work and income'],['others','Others in the car'],['lawyer','First saw a lawyer']];
+const callScript=[
+  ['a','Good morning, Gain Lawyers. This call is being transcribed so a lawyer can review it. Can I take your name?',{}],
+  ['c','Hi, it\'s <mark>Tegan Hollis</mark>. I did the claim check on your website this morning.',{caller:'Tegan Hollis, 34. Matched to her Free Claim Check, 6:42am'}],
+  ['a','Thanks Tegan, I have your answers here. Can you tell me when and where it happened?',{}],
+  ['c','<mark>Wednesday the 7th of October</mark>, at the lights on <mark>Logan Road at Mount Gravatt</mark>. Someone went straight into the back of me.',{date:'Wed 7 Oct 2026, about 5:40pm',place:'Logan Rd, Mount Gravatt',what:'Hit from behind while stopped at lights'}],
+  ['a','Did you get the other driver\'s details?',{}],
+  ['c','No. He got out, looked, then <mark>just drove off</mark>. I only saw the plate <mark>started with a 7</mark>. It was a white ute.',{veh:'Not identified. White ute, plate starting "7"'}],
+  ['a','Did you report it to the police?',{}],
+  ['c','Yes, I rang <mark>Policelink that night</mark> and got a reference number.',{police:'Reported to Policelink, 7 Oct. Reference on file'}],
+  ['a','How were you hurt, and have you seen anyone?',{}],
+  ['c','My <mark>neck and right shoulder</mark>, and I get <mark>headaches</mark>. I went to <mark>emergency at Southside Hospital</mark>, then my GP, and I\'m doing <mark>physio</mark>.',{inj:'Neck, right shoulder, headaches',treat:'Southside Hospital ED, GP, physio'}],
+  ['a','Has it affected your work?',{}],
+  ['c','I\'m a <mark>dental nurse</mark>. I had <mark>four weeks off</mark> and I\'m on <mark>reduced hours</mark> now. I normally earn about <mark>$1,380 a week</mark>.',{work:'Dental nurse. 4 weeks off, now reduced hours. About $1,380 a week'}],
+  ['a','And Mila was in the car with you?',{}],
+  ['c','Yes, <mark>she\'s six</mark>. She was in her booster seat. She had a <mark>sore tummy from the belt</mark> for a few days.',{others:'Mila Hollis, 6, rear seat. Seatbelt bruising'}],
+  ['a','Have you spoken to a lawyer about this before?',{}],
+  ['c','<mark>No, this is the first time.</mark>',{lawyer:'Today, Mon 21 Dec 2026'}],
+  ['a','That helps a lot. Jeremy Roche will call you back before 9:30am, and you\'ll get a text with what happens next.',{}]];
+const thinkSteps=[
+  {after:7,html:'<b>Police report made.</b> Good. The Nominal Defendant also needs a proper search for the vehicle, so Gain AI suggests asking nearby businesses for CCTV today, before it is overwritten.'},
+  {after:13,html:'<b>Mila\'s claim:</b> a child generally has until 21 to start court proceedings, but her claim notice should still go in as soon as possible. A linked file is suggested.',warn:true},
+  {after:15,dl:true},
+  {after:16,conflict:true},
+  {after:16,viab:true}];
+function drawFacts(){$('facts').innerHTML=factKeys.map(k=>`<div class="fact" id="f-${k[0]}"><span>${k[1]}</span><span class="v">listening…</span></div>`).join('')}
+let callState=0;
+async function runCall(){
+  if(callState===1||!$('takecall'))return;
+  if(callState===2){scrollTo_($('callCard'));return}
+  callState=1;const id=start('call');
+  $('takecall').disabled=true;$('ring').className='ring live';$('callt').textContent='On the call with the Gain AI intake assistant · 7:58am';
+  $('ctx').innerHTML='';$('think').innerHTML='';drawFacts();scrollTo_($('callCard'));
+  for(let i=0;i<callScript.length;i++){
+    if(!alive('call',id)){callState=0;return}
+    const [w,t,f]=callScript[i];
+    const d=document.createElement('div');d.className='ln'+(w==='c'?' c':'');
+    d.innerHTML=`<small>${w==='c'?'Tegan':'Gain AI intake'}</small>${t}`;
+    $('ctx').appendChild(d);$('ctx').scrollTop=$('ctx').scrollHeight;
+    await wait(w==='c'?1100:650);
+    for(const k in f){const el=$('f-'+k);el.classList.add('got','flash');el.querySelector('.v').textContent=f[k];await wait(180)}
+    for(const s of thinkSteps.filter(s=>s.after===i))await addThink(s,id);
+  }
+  $('ring').className='ring off';$('callt').textContent='Call ended · 4 min 12 s';$('calls').textContent='Transcript, facts and next steps saved to her enquiry in the CRM.';
+  callState=2;
+  $('takecall').textContent='Call handled';
+  const l=leads.find(x=>x.id==='hollis');l.tag=['r','Call taken · notice 7 Jan'];drawKan();
+  if($('leadOut')){fillLeadOut(false);ltab('sms');$('lt-note').hidden=false;await type($('smsD'),smsAfter,160,'call',id)}
+}
+async function addThink(s,id){
+  const box=document.createElement('div');box.className='step';
+  box.innerHTML='<span class="spin"></span><div></div>';$('think').appendChild(box);
+  const body=box.lastChild,sp=box.firstChild;
+  if(s.html){body.innerHTML=s.warn?`<div class="alert">${s.html}</div>`:s.html;await wait(650)}
+  if(s.dl){
+    body.innerHTML='<b>Today is her first time seeing a lawyer, so all three rules are checked.</b> The earliest applies:<div class="dlc" id="dlc"></div>';
+    const c=[['9 months from the accident','Wed 7 Jul 2027'],['1 month after first seeing a lawyer (today)','Thu 21 Jan 2027'],['3 months, vehicle not identified','Thu 7 Jan 2027']];
+    for(const x of c){$('dlc').insertAdjacentHTML('beforeend',`<div><span>${x[0]}</span><b>${x[1]}</b></div>`);await wait(550)}
+    const rows=$('dlc').children;rows[0].classList.add('x');await wait(350);rows[1].classList.add('x');await wait(300);rows[2].classList.add('win');
+    body.insertAdjacentHTML('beforeend','<div class="alert" style="margin-top:8px"><b>Claim notice to the Nominal Defendant due Thu 7 Jan 2027: 17 days, with Christmas in between.</b> In the diary with reminders on 28 Dec and 4 Jan.</div>');
+  }
+  if(s.conflict){
+    body.innerHTML='<b>Conflict check:</b> searching past and current parties… <span id="cc">0</span>';
+    const el=$('cc');count(el,4812,1300);await wait(1400);el.textContent='4,812 checked. No match for Tegan or Mila Hollis.';
+  }
+  if(s.viab){
+    body.innerHTML='<b>First view of the claim: strong.</b><div class="meter"><i id="vm"></i></div><div class="small mut" style="margin-top:6px">Clear liability, early treatment, time off work recorded, police report made. Risk: the driver stays unidentified, so the search must be done well.</div>';
+    await wait(80);$('vm').style.width='84%';await wait(850);
+  }
+  sp&&sp.classList.add('ok');
+}
+function callHtml(){return `<div class="card" id="callCard" style="grid-column:1/-1">
+  <div class="call"><div class="ring${callState===2?' off':''}" id="ring" aria-hidden="true">☎</div><div style="flex:1"><b id="callt">${callState===2?'Call ended · 4 min 12 s':'Incoming call · 7:58am'}</b><div class="mut small" id="calls">${callState===2?'Transcript, facts and next steps saved to her enquiry in the CRM.':'0412 555 018 · matched to the Free Claim Check from Tegan Hollis'}</div></div>
+  <button class="btn o" id="takecall" ${callState?'disabled':''}>${callState===2?'Call handled':'Let Gain AI take the call'}</button></div>
+  <div class="cols3"><div><h3>Call transcript</h3><div class="tx" id="ctx"><p class="mut small">Waiting for the call.</p></div></div>
+  <div><h3>What Gain AI picked up</h3><div id="facts"></div></div>
+  <div><h3>Gain AI's reasoning</h3><div class="steps" id="think"><p class="mut small">Starts as soon as Tegan gives the details.</p></div></div></div></div>`}
+let triaged=false,convertState=0;
+function leadHtml(l){
+  if(l.id!=='hollis'){
+    const d=l.d,st=decided[l.id];
+    if(!d)return `<div class="card" style="grid-column:1/-1"><div class="row"><h2>${esc(l.n)}</h2><span class="chip">${l.t}</span><span class="chip">${l.src}</span></div><p class="mut" style="margin-top:8px">Gain AI triaged this enquiry when it arrived. Score ${l.sc}.</p><p class="small mut" style="margin-top:8px">The full intake is shown on Tegan Hollis's enquiry in this demo.</p><button class="btn sm" style="margin-top:10px" data-go="leads" data-lead="hollis">Open Tegan Hollis</button></div>`;
+    return `<div class="card" style="grid-column:1/-1"><div class="row"><h2>${esc(l.n)}</h2><span class="chip">${l.t}</span><span class="chip">${l.src} · ${l.when}</span><span class="sp"></span><span class="score">${l.sc}</span><span class="tiny mut">AI score</span></div>
+    <h3 style="margin:14px 0 8px">Gain AI pre-screen</h3><div class="kv"><span>Scheme</span><div>${esc(d.scheme)}</div><span>Injuries</span><div>${esc(d.inj)}</div><span>Key dates</span><div>${esc(d.dates)}</div><span>Time limit risk</span><div><span class="chip ${d.risk[0]}">${d.risk[1]}</span> ${esc(d.riskT)}</div><span>Suggested next step</span><div>${esc(d.next)}</div></div>
+    <div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">${st?`<span class="small">${st==='a'?'Accepted. Moved to Contacted and a claim check call is offered by text. Demo: nothing sent.':'Declined. A polite referral letter is drafted for Jeremy to check. Demo: nothing sent.'}</span><button class="btn sm" data-dec="undo" data-id="${l.id}">Undo</button>`:`<button class="btn sm o" data-dec="a" data-id="${l.id}">Accept</button><button class="btn sm" data-dec="d" data-id="${l.id}">Decline</button>`}</div></div>`;
+  }
+  return `<div class="card"><div class="row"><h2>Tegan Hollis</h2><span class="chip">Motor vehicle</span><span class="chip">Free Claim Check · 6:42am</span><span class="chip">0412 555 018</span></div>
+    <h3 style="margin:14px 0 8px">Her answers</h3><div class="kv">${fcc.map(f=>`<span>${f[0]}</span><div>${esc(f[1])}</div>`).join('')}</div></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Gain AI triage of the form</h3><span class="sp"></span><button class="btn sm" id="retri">Run again</button></div><div class="steps" id="tri" style="margin-top:10px"></div></div>
+  ${callHtml()}
+  <div class="card" id="leadOut" hidden style="grid-column:1/-1">
+    <div class="stabs" id="lt"><button data-t="sms" aria-pressed="true">Text to Tegan (draft)</button><button data-t="script" aria-pressed="false">Notes for Jeremy's call-back</button><button data-t="noac" aria-pressed="false">Claim notice (pre-filled)</button><button data-t="file" aria-pressed="false">File checklist</button></div>
+    <div id="lt-sms"><p class="small mut" id="lt-note" hidden style="margin-bottom:6px">Updated after the call.</p><div class="draft" id="smsD"></div><div class="row" style="margin-top:8px"><button class="btn sm o" id="smsOk">Approve text</button><button class="btn sm" id="smsEdit">Edit</button><span class="small mut" id="smsMsg">Not sent. Jeremy approves it first.</span></div></div>
+    <div id="lt-script" hidden><div class="draft" id="scriptD"></div></div>
+    <div id="lt-noac" hidden><div class="kv" id="noacD"></div><p class="small mut" style="margin-top:8px">Notice of Accident Claim Form to the Nominal Defendant. Highlighted fields need Tegan.</p></div>
+    <div id="lt-file" hidden><div class="todo" id="todoD"></div></div>
+    <div class="row" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px"><button class="btn o" id="conv">Send costs agreement to sign online</button><span class="small mut" id="convMsg"></span></div>
+  </div>`;
+}
+function ltab(t){if(!$('lt'))return;[...$('lt').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));['sms','script','noac','file'].forEach(k=>$('lt-'+k).hidden=k!==t)}
+function openLead(id){
+  selLead=id;const l=leads.find(x=>x.id===id);drawKan();
+  $('leadDetail').innerHTML=leadHtml(l);
+  if(id==='hollis'){
+    $('retri').onclick=()=>runTriage(true);
+    $('lt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ltab(b.dataset.t)});
+    $('conv').onclick=convert;$('takecall').onclick=runCall;
+    $('smsOk').onclick=()=>{$('smsOk').disabled=true;$('smsMsg').textContent='Marked ready. In this demo nothing is sent.'};
+    $('smsEdit').onclick=()=>{const d=$('smsD');d.contentEditable='true';d.focus();$('smsMsg').textContent='Edit the text directly.'};
+    if(callState===2){const tx=$('ctx');tx.innerHTML=callScript.map(([w,t])=>`<div class="ln${w==='c'?' c':''}"><small>${w==='c'?'Tegan':'Gain AI intake'}</small>${t}</div>`).join('');drawFacts();callScript.forEach(x=>{for(const k in x[2]){const el=$('f-'+k);el.classList.add('got');el.querySelector('.v').textContent=x[2][k]}});$('think').innerHTML='<div class="step"><span class="spin ok"></span><div><b>Claim notice due Thu 7 Jan 2027.</b> The 3-month rule for an unidentified vehicle comes before the 1-month and 9-month dates. Conflict check clear. First view: strong.</div></div>'}
+    else drawFacts();
+    runTriage(false);
+  }
+}
+$('leadDetail').addEventListener('click',e=>{const b=e.target.closest('[data-dec]');if(!b)return;const l=leads.find(x=>x.id===b.dataset.id);
+  if(b.dataset.dec==='undo'){delete decided[l.id];l.c=0;l.tag=l.tag0||l.tag}
+  else{decided[l.id]=b.dataset.dec;l.tag0=l.tag0||l.tag;if(b.dataset.dec==='a'){l.c=1;l.moved=1;l.tag=['g','Accepted']}else{l.c=-1}}
+  openLead(l.id)});
+async function runTriage(again){
+  const id=start('tri');const box=$('tri');box.innerHTML='';
+  if(triaged&&!again){triage.forEach(t=>box.insertAdjacentHTML('beforeend','<div class="step"><span class="spin ok"></span><div>'+t+'</div></div>'));fillLeadOut(false);return}
+  for(const t of triage){if(!alive('tri',id))return;await stepLine(box,t,480)}
+  triaged=true;fillLeadOut(true,id);
+}
+async function fillLeadOut(anim,id){
+  const o=$('leadOut');if(!o)return;o.hidden=false;
+  $('noacD').innerHTML=noac.map(n=>`<span>${n[0]}</span><div>${n[2]?'<span class="need">'+esc(n[1])+'</span>':esc(n[1])}</div>`).join('');
+  $('todoD').innerHTML=callState===2?todos.map(t=>`<div><span class="spin ok" style="width:14px;height:14px;margin-top:4px"></span><span>${esc(t[0])}</span><span class="chip">${t[1]}</span></div>`).join(''):'<p class="small mut">Filled in once Gain AI has taken Tegan\'s call.</p>';
+  $('scriptD').textContent=script;
+  $('lt-note').hidden=callState!==2;
+  drawConv();
+  if(anim)await type($('smsD'),callState===2?smsAfter:smsBefore,260,'tri',id);else $('smsD').textContent=callState===2?smsAfter:smsBefore;
+}
+function drawConv(){
+  const b=$('conv'),m=$('convMsg');if(!b)return;
+  if(convertState===0){b.textContent='Send costs agreement to sign online';b.disabled=false;m.textContent='No Win No Fee.'}
+  if(convertState===1){b.textContent='Waiting for Tegan to sign…';b.disabled=true;m.textContent='Sent 9:24am.'}
+  if(convertState===2){b.textContent='Open matter in Actionstep';b.disabled=false;m.textContent='Signed online at 9:52am.'}
+  if(convertState===3){b.textContent='Matter 10482 open';b.disabled=true;m.innerHTML='Key date diarised, documents filed, client portal invite ready for approval. <button class="btn sm" data-go="matters" data-matter="10482">Go to matter</button>'}
+}
+async function convert(){
+  if(convertState===0){convertState=1;drawConv();const l=leads.find(x=>x.id==='hollis');l.c=3;l.moved=1;l.tag=['g','Costs agreement sent'];drawKan();
+    await wait(1600);convertState=2;l.c=4;l.tag=['g','Signed 9:52am'];drawKan();drawConv();return}
+  if(convertState===2){convertState=3;addHollisMatter();drawConv()}
+}
+
+/* ---------- matters (Actionstep) ---------- */
+const tracks={
+  CTP:[['Costs agreement signed'],['Notice of Accident Claim lodged'],['Insurer confirms lodgement','within 14 days'],['Insurer decides liability','within 6 months'],['Treatment and medical evidence'],['Injury stable, expert reports'],['Compulsory conference','mandatory final offers'],['Settlement','Medicare and Centrelink refunds']],
+  WorkCover:[['Application to WorkCover','within 6 months'],['WorkCover decision'],['Weekly payments and treatment'],['Injury stable, impairment assessed'],['Notice of assessment'],['Notice of claim for damages'],['Compulsory conference'],['Settlement']],
+  'Public liability':[['Part 1 Notice of Claim'],['Respondent replies on liability'],['Documents exchanged'],['Expert reports'],['Compulsory conference','mandatory final offers'],['Court proceedings','within 3 years'],['Settlement']]};
+const matters=[
+  {no:'10377',cl:'Daniel Kowalski',type:'CTP',step:4,next:'Reply to insurer · Thu 24 Dec',who:'Jeremy Roche',dates:['12 May 2026','18 May 2026','29 May 2026','9 Nov 2026']},
+  {no:'10291',cl:'T. Bianchi',type:'CTP',step:0,next:'Claim notice · Mar 2027',who:'Jeremy Roche'},
+  {no:'10402',cl:'R. Patel',type:'WorkCover',step:0,next:'Lodge application · Thu 24 Dec',who:'J. Kratzmann'},
+  {no:'10118',cl:'H. Doyle',type:'Public liability',step:2,next:'Compulsory conference · Feb 2027',who:'Jeremy Roche'},
+  {no:'10066',cl:'M. Tran',type:'CTP',step:6,next:'Conference · Wed 3 Feb 2027',who:'J. Roche'},
+  {no:'10455',cl:'J. Reyes',type:'WorkCover',step:1,next:'Ask for review · Wed 3 Mar 2027',who:'J. Kratzmann',note:'Rejected 3 Dec 2026. Review by the Workers\' Compensation Regulator within 3 months.'},
+  {no:'10460',cl:'L. Nguyen',type:'CTP',step:0,next:'Claim notice · Wed 10 Mar 2027',who:'Jeremy Roche'}];
+const scanFinds={
+  '10291':{next:'Claim notice · Thu 24 Dec',why:'Accident 2 Jun 2026, so 9 months runs to March. But Bianchi first met Gain on 24 Nov, and the claim notice is due within 1 month of that meeting if that is earlier. The diary had March.'},
+  '10118':{next:'Limitation ends · Thu 21 Jan 2027',why:'Fall on 21 Jan 2024. Court proceedings must start within 3 years, and the pre-court steps under the Personal Injuries Proceedings Act aren\'t finished. Gain AI suggests asking about urgent proceedings so the claim isn\'t lost.'}};
+let scanned=false,openNo='';
+function drawMatters(){
+  $('mtab').tBodies[0].innerHTML=matters.map(m=>{const f=scanned&&scanFinds[m.no];return `<tr class="click${f?' flag':''}${m.isNew?' sel':''}" data-m="${m.no}"><td><b>${m.no}</b>${m.isNew?' <span class="chip o">New</span>':''}</td><td>${esc(m.cl)}</td><td><span class="chip">${m.type}${m.sub?' · '+m.sub:''}</span></td><td>${esc(tracks[m.type][m.step][0])}</td><td>${esc(f?f.next:m.next)}${f?'<div class="small" style="color:var(--red);margin-top:3px">'+esc(f.why)+'</div>':''}</td><td class="mut small">${m.who}</td></tr>`}).join('');
+}
+$('mtab').addEventListener('click',e=>{const r=e.target.closest('tr[data-m]');if(r)openMatter(r.dataset.m)});
+async function runScan(){
+  showList();
+  if(scanned){scrollTo_($('scanCard'));return}
+  const id=start('scan');$('scan').disabled=true;$('scanCard').hidden=false;$('scanTxt').textContent='Reading key dates, file notes and correspondence on every open matter…';
+  const n=412;for(let i=0;i<=40;i++){if(!alive('scan',id))return;const v=Math.round(n*i/40);$('scanCount').textContent=v+' / 412';$('scanBar').style.width=(i*2.5)+'%';await wait(55)}
+  scanned=true;drawDl();$('scanTxt').innerHTML='412 matters checked. <span style="color:var(--red)">2 key dates were not in the diary.</span> Both are now diarised and drafts are ready for approval.';
+  $('scan').textContent='Checked at 9:02am';drawMatters();
+}
+$('scan').onclick=runScan;
+function addHollisMatter(){if(matters.some(m=>m.no==='10482'))return;matters.unshift({no:'10482',cl:'Tegan Hollis',type:'CTP',sub:'Nominal Defendant',step:1,next:'Claim notice · Thu 7 Jan 2027',who:'Jeremy Roche',isNew:1});drawMatters()}
+function showList(){$('mList').hidden=false;$('mView').hidden=true;openNo=''}
+let imeFiled=false;
+function keyDates(m){
+  if(m.no==='10377')return [['Accident','14 Apr 2026'],['First met Gain','12 May 2026'],['Claim notice lodged','18 May 2026'],['Insurer confirmed lodgement','29 May 2026'],['Liability admitted','9 Nov 2026'],['Reply to insurer request','Thu 24 Dec 2026'],['Specialist appointment, Dr P. Hartley',imeFiled?'Tue 12 Jan 2027 · added from email':'Waiting for confirmation']];
+  if(m.no==='10482')return [['Accident','7 Oct 2026'],['First met Gain','21 Dec 2026'],['Claim notice to the Nominal Defendant','Thu 7 Jan 2027 · reminders 28 Dec, 4 Jan'],['Court time limit','7 Oct 2029'],['Mila (child): court time limit','Her 21st birthday']];
+  const f=scanned&&scanFinds[m.no];return [['Next',f?f.next:m.next]].concat(m.note?[['Note',m.note]]:[]);
+}
+function openMatter(no,tab){
+  const m=matters.find(x=>x.no===no);if(!m)return;
+  show('matters');openNo=no;$('mList').hidden=true;$('mView').hidden=false;
+  const tr=tracks[m.type];const k=m.no==='10377';
+  $('mView').innerHTML=`<div class="row" style="margin-bottom:10px"><button class="btn sm" id="back">← All matters</button><span class="mut small">Actionstep · Matter ${m.no}</span></div>
+  <div class="card"><div class="mhead"><div style="flex:1"><div class="k" style="font-size:12px;font-weight:700;color:var(--o2);text-transform:uppercase;letter-spacing:.06em">Matter ${m.no}</div><h1>${esc(m.cl)}</h1><div class="row" style="margin-top:6px"><span class="chip">${m.type}${m.sub?' · '+m.sub:''}</span>${k?'<span class="chip">Northgate Mutual (fictional) · NGM-4471902</span><span class="chip g">Liability admitted</span>':''}<span class="chip">Responsible: ${m.who}</span></div></div>
+  <button class="btn claude" style="border:1px solid var(--line)!important" data-claude="${k?0:m.no==='10482'?2:0}">✦ Ask Claude about this matter <span class="lk">🔒</span></button></div>
+  <div class="track">${tr.map((s,i)=>`<div class="${i<m.step?'d':i===m.step?'c':''}">${esc(s[0])}${s[1]?'<small>'+esc(s[1])+'</small>':''}${k&&i<5&&m.dates[i]?'<small>'+m.dates[i]+'</small>':''}</div>`).join('')}</div></div>
+  ${k?`<div class="stabs" id="mt2"><button data-t="ov" aria-pressed="true">Overview</button><button data-t="docs" aria-pressed="false">Medical records</button><button data-t="val" aria-pressed="false">Damages</button><button data-t="notes" aria-pressed="false">File notes</button></div>`:'<div style="height:14px"></div>'}
+  <div id="t-ov"><div class="grid g2"><div class="card"><h3>Key dates</h3><table><tbody>${keyDates(m).map(d=>`<tr><td class="mut">${esc(d[0])}</td><td>${esc(d[1])}</td></tr>`).join('')}</tbody></table></div>
+    <div class="card"><h3>Gain AI summary</h3><p class="small">${k?'Liability admitted on 9 Nov. The fight will be over the shoulder: the ED notes say left, every later record says right, there was a 10-week gap in treatment, and the MRI shows some wear. The surgeon recommends arthroscopy. Next: reply to the insurer by Thu 24 Dec, then the specialist report after Tue 12 Jan.':m.no==='10482'?'Opened from the Free Claim Check this morning. Claim against the Nominal Defendant because the vehicle wasn\'t identified. The claim notice is pre-filled and needs Tegan\'s search details and signature. A linked file for Mila is suggested.':'Gain AI keeps this summary up to date from emails, file notes and documents. The full example is on matter 10377, Daniel Kowalski.'}</p>${k?'<p class="small mut" style="margin-top:8px">Updated 7:58am from the Northgate Mutual email.</p>':''}</div></div></div>
+  ${k?docsHtml()+valHtml()+notesHtml():''}`;
+  $('back').onclick=showList;
+  if(k){
+    $('mt2').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mtab(b.dataset.t)});
+    $('readb').onclick=runChrono;bindVal();
+    if(chronoDone)restoreChrono();
+    mtab(tab||'ov');
+  }
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function mtab(t){
+  if(!$('mt2'))return;
+  [...$('mt2').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));
+  ['ov','docs','val','notes'].forEach(x=>$('t-'+x).hidden=x!==t);
+  if(t==='val')buildValue();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-claude]');if(b){setPreset(+b.dataset.claude);show('ai');runAi()}});
+$('claudeTop').onclick=()=>{show('ai');if(cur==='ai'&&!aiRan)runAi()};
+
+/* records -> chronology */
+function docsHtml(){return `<div id="t-docs" hidden><div class="grid g2" style="align-items:start">
+  <div class="card"><div class="row"><h3 style="margin:0">Records bundle</h3><span class="sp"></span><span class="mut small" id="pgc">214 pages</span></div><p class="small mut" style="margin:4px 0 10px">Filed in Actionstep from 7 providers.</p><div class="bundle" id="bundle"></div><div id="prov" class="small" style="margin-top:10px"></div><div class="row" style="margin-top:12px"><button class="btn o" id="readb">Read the records</button><span class="small mut">Every line links back to its page.</span></div></div>
+  <div class="card"><div class="row"><h3 style="margin:0">Chronology</h3><span class="sp"></span><button class="btn sm" id="copyc" hidden>Copy for the brief</button><span class="tiny mut" id="copym"></span></div><div id="tl" style="margin-top:8px"><p class="mut small">Press Read the records.</p></div></div>
+  <div class="card" style="grid-column:1/-1"><h3>What the lawyer should know</h3><div id="find"><p class="mut small">Appears once the records are read.</p></div></div></div></div>`}
+const providers=[['Queensland Ambulance Service',4],['Southside Hospital ED (fictional)',22],['Dr A. Mehta, GP (fictional)',53],['Bayview Physiotherapy (fictional)',52],['Northside Imaging (fictional)',20],['Dr S. Okoye, orthopaedic surgeon (fictional)',25],['Insurer correspondence',38]];
+const ranges=[[1,4,0],[5,26,1],[27,60,2],[61,112,3],[113,131,2],[132,150,6],[151,170,4],[171,195,5],[196,214,6]];
+const events=[
+  {p:41,d:'12 Jun 2023',t:'GP: lower back pain after gardening. Rest advised. No further visits for it.',src:'GP notes p.41',flag:1,q:'Lower back pain for 3 days after gardening on the weekend. No radiation. <mark>Advised rest and simple analgesia. Review if not settling.</mark> (No further attendance recorded.)'},
+  {p:3,d:'14 Apr 2026',t:'Ambulance at scene: neck pain, seatbelt worn. Taken to Southside ED.',src:'Ambulance p.3',q:'Pt restrained driver, vehicle struck from rear at low to moderate speed. <mark>Seatbelt worn.</mark> C/O neck pain 6/10. GCS 15.'},
+  {p:7,d:'14 Apr 2026',t:'ED: CT neck, no fracture. Neck sprain, lower back strain. Notes "left shoulder tenderness".',src:'ED notes p.7',flag:1,q:'CT C-spine: no fracture or malalignment. Impression: cervical sprain, lumbar strain. <mark>Mild tenderness L shoulder.</mark> Discharged with analgesia, GP follow-up.'},
+  {p:52,d:'20 Apr 2026',t:'GP: neck stiffness, headaches, right shoulder pain. Off work 4 weeks. Physio referral.',src:'GP notes p.52',q:'Neck stiffness, daily headaches, <mark>R shoulder pain worse with overhead reaching</mark>. Unfit for work 4 weeks. Referred to physiotherapy.'},
+  {p:88,d:'5 May to 17 Jul 2026',t:'Physio, 11 sessions. Pain 7/10 down to 4/10. Lifting limit 10 kg.',src:'Physio p.88-112',q:'Session 11: neck movement improved. <mark>Shoulder pain 4/10 with overhead tasks. Lifting restricted to 10 kg.</mark>'},
+  {p:56,d:'18 May 2026',t:'GP certificate: suitable duties, 4 hours a day.',src:'GP notes p.56',q:'Fit for suitable duties: <mark>4 hours per day, no lifting over 10 kg</mark>, for 8 weeks.'},
+  {p:0,d:'18 Jul to 28 Sep 2026',t:'No treatment recorded for 10 weeks.',src:'Gap across all records',flag:1,gap:1},
+  {p:131,d:'28 Sep 2026',t:'GP: shoulder pain returned with work. Referred for MRI.',src:'GP notes p.131',q:'Shoulder pain has persisted, <mark>aggravated by lifting at work</mark>. Patient says he "tried to push through". MRI requested.'},
+  {p:160,d:'2 Oct 2026',t:'MRI right shoulder: partial-thickness supraspinatus tear. Mild AC joint wear.',src:'MRI p.160',flag:1,q:'<mark>Partial-thickness articular-sided supraspinatus tear.</mark> Mild degenerative change at the AC joint.'},
+  {p:188,d:'4 Nov 2026',t:'Surgeon recommends arthroscopic surgery. 6 to 8 weeks off work after it.',src:'Surgeon p.188',q:'I recommend <mark>arthroscopic subacromial decompression and debridement</mark>. Expected time off work 6 to 8 weeks. Tear consistent with the mechanism described.'},
+  {p:201,d:'9 Nov 2026',t:'Northgate Mutual admits liability. Asks for payslips and the orthopaedic report.',src:'Insurer p.201',q:'Our insured\'s vehicle was responsible for the collision and <mark>liability is admitted</mark>. Please provide the treating orthopaedic report and 12 months of payslips.'}];
+const findings=[
+  ['p','!','Left or right shoulder?','ED notes say left shoulder (p.7). Every later record says right (p.52, p.160, p.188). The insurer may use this to question cause. Ask Daniel and the ED doctor before his statement is signed.',[7,52]],
+  ['p','!','10-week gap in treatment','No treatment from 18 Jul to 28 Sep. The insurer may argue he had recovered. The GP note on p.131 says he "tried to push through" at work, which explains it.',[131]],
+  ['p','!','Wear at the AC joint','The MRI shows mild wear (p.160). Expect a pre-existing condition argument. The surgeon says the tear fits the crash (p.188), which helps.',[160,188]],
+  ['s','✓','Old back complaint is minor','One GP visit in 2023 for back pain, settled with rest (p.41). Low risk, but disclose it.',[41]],
+  ['s','✓','Future surgery is costed','Surgery with 6 to 8 weeks off (p.188) is passed to the damages schedule.',[188]],
+  ['s','+','Records still missing','No physio notes after July and no Medicare history. Request letters drafted for approval.',[]]];
+let chronoDone=false;
+function drawBundle(){$('bundle').innerHTML=Array.from({length:214},(_,i)=>`<i id="pg${i+1}"></i>`).join('');
+  $('prov').innerHTML=providers.map((p,i)=>`<div class="row"><span style="flex:1">${p[0]}</span><span class="mut" id="pv${i}">0 / ${p[1]}</span></div>`).join('')}
+const order=e=>events.indexOf(e);
+function drawTl(list){$('tl').innerHTML=list.slice().sort((a,b)=>order(a)-order(b)).map(e=>`<div class="ev${e.flag?' flag':''}"><div class="d">${e.d}</div><div>${esc(e.t)}</div><div class="row" style="margin-top:3px">${e.gap?'<span class="chip o">Gap in treatment</span>':`<button class="src" data-p="${e.p}">${e.src}</button>`}${e.flag&&!e.gap?'<span class="chip o">Flagged</span>':''}</div></div>`).join('')}
+function addFinding(f){$('find').insertAdjacentHTML('beforeend',`<div class="fd ${f[0]==='p'?'p':''}"><span class="ic">${f[1]}</span><div><b>${f[2]}</b><div class="mut" style="margin-top:3px">${esc(f[3])}</div>${f[4].length?`<div class="row" style="margin-top:6px">${f[4].map(p=>`<button class="src" data-p="${p}">Page ${p}</button>`).join('')}</div>`:''}</div></div>`)}
+function restoreChrono(){if($('copyc'))$('copyc').hidden=false;drawBundle();const evAt={};events.forEach(e=>{if(e.p)evAt[e.p]=e});for(let p=1;p<=214;p++)$('pg'+p).className=evAt[p]?(evAt[p].flag?'f':'h'):'r';providers.forEach((p,i)=>$('pv'+i).textContent=p[1]+' / '+p[1]);$('pgc').textContent='214 / 214 pages';drawTl(events);$('find').innerHTML='';findings.forEach(addFinding);$('readb').textContent='Read';$('readb').disabled=true}
+async function runChrono(){
+  if(!$('readb'))return;
+  if(chronoDone){restoreChrono();return}
+  const id=start('ch');$('readb').disabled=true;drawBundle();$('tl').innerHTML='';$('find').innerHTML='';
+  const evAt={};events.forEach(e=>{if(e.p)evAt[e.p]=e});const seen=providers.map(()=>0);const sorted=[];let gap=false;
+  for(let p=1;p<=214;p++){
+    if(!alive('ch',id)||!$('pg'+p))return;
+    $('pg'+p).className=evAt[p]?(evAt[p].flag?'f':'h'):'r';$('pgc').textContent=p+' / 214 pages';
+    const pi=ranges.find(r=>p>=r[0]&&p<=r[1])[2];seen[pi]++;$('pv'+pi).textContent=seen[pi]+' / '+providers[pi][1];
+    if(evAt[p]){sorted.push(evAt[p]);drawTl(sorted);await wait(320)}
+    if(p===135&&!gap){gap=true;sorted.push(events.find(e=>e.gap));drawTl(sorted);await wait(320)}
+    if(p%4===0)await wait(24);
+  }
+  for(const f of findings){if(!alive('ch',id))return;addFinding(f);await wait(380)}
+  chronoDone=true;$('readb').textContent='Read';$('copyc').hidden=false;
+}
+function openSrc(p){const e=events.find(x=>x.p===+p);if(!e)return;$('mt').textContent=e.src+' · '+e.d;$('mp').innerHTML=e.q;$('modal').classList.add('on');$('mx').focus()}
+document.addEventListener('click',e=>{const b=e.target.closest('.src[data-p]');if(b)openSrc(b.dataset.p)});
+$('mx').onclick=()=>$('modal').classList.remove('on');
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
+
+/* damages */
+function valHtml(){return `<div id="t-val" hidden><div class="grid g2" style="align-items:start">
+  <div class="card"><h3>Schedule of damages</h3><div class="grid g3" style="text-align:center;margin:6px 0"><div class="stat"><span>Low</span><b id="vlo">$0</b></div><div class="stat"><span>Likely</span><b id="vmid" style="color:var(--o2)">$0</b></div><div class="stat"><span>High</span><b id="vhi">$0</b></div></div>
+   <div class="range"><div class="band" id="rband"></div><div class="mk" id="rmark"></div></div><div class="row tiny mut"><span>$0</span><span class="sp"></span><span>$300,000</span></div>
+   <div class="tw" style="margin-top:10px"><table id="vtab"><thead><tr><th>Head of damage</th><th>Basis</th><th class="n">Amount</th></tr></thead><tbody></tbody></table></div><p class="demo" style="margin-top:8px">Demo figures. General damages amounts are illustrative, not the current scale values.</p></div>
+  <div class="grid"><div class="card"><h3>What if</h3><div class="steps"><button class="tog" id="surg" role="switch" aria-checked="false"><i></i>Daniel has the surgery</button>
+   <label class="small" style="font-weight:600">Return to work <select id="rtw" class="btn sm" style="margin-left:6px"><option value="0">Back at work with limits</option><option value="1">3 more months on lighter duties</option><option value="2">No return to heavy work</option></select></label>
+   <label class="small" style="font-weight:600">Contributory negligence <span id="cnv">0%</span><input type="range" id="cn" min="0" max="30" step="5" value="0" style="width:100%"></label></div></div>
+   <div class="card"><h3>How Gain AI worked it out</h3><div class="steps" id="vwhy"></div></div></div></div></div>`}
+const V={surg:false,rtw:0,cn:0};let valueBuilt=false;const prev={};
+function calc(){
+  const net=1210,gross=1520,isv=V.surg?12:9,gd=V.surg?24800:17900;
+  const pel=4*net+8*net/2,pelG=4*gross+8*gross/2;const fbase=[22000,38000,165000][V.rtw]+(V.surg?7*net:0);const careOk=V.surg;
+  const rows=[
+    ['General damages',`Dominant injury: right shoulder, item 97 of the injury scale (ISV 6 to 15). Gain AI suggests ISV ${isv}${V.surg?' with surgery':''}.`,gd,'p.160, p.188'],
+    ['Past economic loss','4 weeks off, then 8 weeks at half hours. $1,210 a week net, from payslips.',pel,'p.52, p.56'],
+    ['Past superannuation','12% of the gross wages lost.',pelG*.12,'Payslips'],
+    ['Future economic loss',['Global allowance: back at work with a 10 kg lifting limit.','Global allowance: about 3 more months on lighter duties.','Loss of earning capacity for heavy work to retirement, discounted.'][V.rtw]+(V.surg?' Plus 7 weeks off after surgery.':''),fbase,'p.56, p.188'],
+    ['Future superannuation','12% of future economic loss.',fbase*.12,''],
+    ['Treatment and travel to date','Ambulance, ED, GP, 11 physio sessions, MRI, travel.',6800,'Accounts'],
+    ['Future treatment',V.surg?'Arthroscopy, anaesthetist, hospital, 12 weeks of rehab physio.':'Physio and GP review for 12 months.',V.surg?19800:3200,'p.188'],
+    ['Care from his partner',careOk?'About 8 hours a week since April, plus extra after surgery. Now at least 6 hours a week for at least 6 months, so claimable.':'About 8 hours a week for 5 months. Not claimable yet: the Civil Liability Act needs at least 6 hours a week for at least 6 months.',careOk?9700:0,'Statement']];
+  const sub=rows.reduce((s,r)=>s+r[2],0),mid=sub*(1-V.cn/100);return {rows,mid,lo:mid*.78,hi:mid*1.24};
+}
+function renderValue(why){
+  if(!$('vtab'))return;const r=calc();
+  $('vtab').tBodies[0].innerHTML=r.rows.map(x=>`<tr class="${prev[x[0]]!==undefined&&prev[x[0]]!==Math.round(x[2])?'chg':''}"><td>${x[0]}</td><td class="mut small">${esc(x[1])}${x[3]?` <span class="chip b">${x[3]}</span>`:''}</td><td class="n">${money(x[2])}</td></tr>`).join('')+(V.cn?`<tr><td>Less contributory negligence</td><td class="mut small">${V.cn}%</td><td class="n">−${money(r.mid/(1-V.cn/100)*V.cn/100)}</td></tr>`:'')+`<tr><td><b>Likely total</b></td><td class="mut small">Before Medicare, Centrelink and insurer refunds</td><td class="n"><b>${money(r.mid)}</b></td></tr>`;
+  r.rows.forEach(x=>prev[x[0]]=Math.round(x[2]));
+  count($('vlo'),r.lo,900,money);count($('vmid'),r.mid,900,money);count($('vhi'),r.hi,900,money);
+  const pc=v=>Math.min(100,v/300000*100);$('rband').style.left=pc(r.lo)+'%';$('rband').style.width=(pc(r.hi)-pc(r.lo))+'%';$('rmark').style.left='calc('+pc(r.mid)+'% - 2px)';
+  if(why)addWhy(why);
+}
+async function addWhy(h){const d=document.createElement('div');d.className='step';d.innerHTML='<span class="spin"></span><div>'+h+'</div>';$('vwhy').prepend(d);await wait(600);d.firstChild.classList.add('ok')}
+async function buildValue(){
+  if(!$('vtab'))return;
+  $('surg').setAttribute('aria-checked',V.surg);$('rtw').value=V.rtw;$('cn').value=V.cn;$('cnv').textContent=V.cn+'%';
+  if(valueBuilt){Object.keys(prev).forEach(k=>delete prev[k]);renderValue();$('vwhy').innerHTML='<div class="step"><span class="spin ok"></span><div>Built from the chronology, 12 months of payslips and the injury scale.</div></div>';return}
+  valueBuilt=true;$('vwhy').innerHTML='';
+  for(const t of['Read the chronology: 11 events, 3 flags.','Read 12 months of payslips: $1,520 a week gross, $1,210 net.','Matched the shoulder injury to item 97 of the injury scale (ISV 6 to 15).','Checked the care test in the Civil Liability Act: at least 6 hours a week for at least 6 months.'])await addWhy(t);
+  renderValue('<b>First estimate ready.</b> Liability is admitted, so the argument will be about the shoulder.');
+}
+function bindVal(){
+  $('surg').onclick=()=>{V.surg=!V.surg;$('surg').setAttribute('aria-checked',V.surg);renderValue(V.surg?'<b>Surgery added.</b> ISV moves up to 12, surgery and rehab costs added, 7 weeks off added, and care now passes the 6-month test.':'<b>Surgery removed.</b> Care drops below the test again.')};
+  $('rtw').onchange=()=>{V.rtw=+$('rtw').value;renderValue(['<b>Back at work with limits.</b> Future loss as a modest allowance.','<b>3 more months on lighter duties.</b> Allowance increased.','<b>No return to heavy work.</b> Future loss now based on reduced earning capacity to 67. This becomes the largest item.'][V.rtw])};
+  $('cn').oninput=()=>{V.cn=+$('cn').value;$('cnv').textContent=V.cn+'%';renderValue(V.cn?`<b>${V.cn}% reduction applied.</b> Nothing in the file supports this yet: seatbelt worn, stopped when hit.`:'<b>No reduction.</b> Matches the file.')};
+}
+function notesHtml(){return `<div id="t-notes" hidden><div class="card"><h3>File notes</h3><p class="small mut" style="margin-bottom:8px">Written by Gain AI from emails, calls and documents, then checked by the lawyer. Time is recorded in 6-minute units.</p><table><thead><tr><th>When</th><th>Note</th><th class="n">Units</th></tr></thead><tbody>${[
+  ['Mon 21 Dec 7:58am','Email from Northgate Mutual filed. Asks for 12 months of payslips and the orthopaedic report by 24 Dec. Reply drafted with both attached.','1'],
+  ['Mon 21 Dec 7:31am','Specialist appointment confirmed with Dr P. Hartley for Tue 12 Jan 2027. Diarised. Plain-English explanation drafted for the client portal.','1'],
+  ['Sun 20 Dec 4:40pm','Treatment summary from Bayview Physiotherapy filed to medical records (4 pages). Chronology updated.','1'],
+  ['Fri 18 Dec 2:10pm','Call with Daniel. Shoulder still sore with lifting. Discussed surgery and time off. Confirmed he wore a seatbelt.','3'],
+  ['Mon 9 Nov 11:20am','Letter from Northgate Mutual admitting liability filed. Client told by portal message after approval.','1']].map(n=>`<tr><td class="mut small" style="white-space:nowrap">${n[0]}</td><td class="small">${n[1]}</td><td class="n">${n[2]}</td></tr>`).join('')}</tbody></table></div></div>`}
+
+/* copy chronology */
+document.addEventListener('click',e=>{if(e.target.id!=='copyc')return;
+  const txt='Chronology: Daniel Kowalski, matter 10377 (prepared by Gain AI, checked by Jeremy Roche)\n\n'+events.map(x=>`${x.d}  ${x.t}  [${x.src}]`).join('\n');
+  const ok=()=>{$('copym').textContent='Copied, with page references.'};
+  try{navigator.clipboard.writeText(txt).then(ok,ok)}catch(_){ok()}});
+
+/* critical dates */
+const dls=[
+  {no:'10291',cl:'T. Bianchi',s:'CTP',what:'Claim notice to the insurer',d:'Thu 24 Dec 2026',n:3,pre:{d:'Tue 2 Mar 2027',n:71,what:'Claim notice (9 months from accident)'},caught:1,why:'First met Gain on 24 Nov, so the 1-month rule applies and is earlier than 9 months. The diary had March.',draft:'bianchi'},
+  {no:'10402',cl:'R. Patel',s:'WorkCover',what:'Lodge the application to WorkCover',d:'Thu 24 Dec 2026',n:3,why:'Injured 24 Jun 2026. The application is due within 6 months.',draft:'patel'},
+  {no:'10377',cl:'Daniel Kowalski',s:'CTP',what:'Reply to the insurer: payslips and orthopaedic report',d:'Thu 24 Dec 2026',n:3,why:'Requested by Northgate Mutual. Reply drafted in Outlook.',go:'mail'},
+  {no:'10482',cl:'Tegan Hollis',s:'CTP',what:'Claim notice to the Nominal Defendant',d:'Thu 7 Jan 2027',n:17,why:'Vehicle not identified, so 3 months from the accident. Earlier than the other two rules.',go:'lead'},
+  {no:'10118',cl:'H. Doyle',s:'Public liability',what:'Court time limit ends',d:'Thu 21 Jan 2027',n:31,caught:1,scanOnly:1,why:'Fall on 21 Jan 2024. The pre-court steps aren\'t finished, so urgent proceedings may be needed.',draft:'doyle'},
+  {no:'10066',cl:'M. Tran',s:'CTP',what:'Compulsory conference with Corbett & Ng',d:'Wed 3 Feb 2027',n:44,why:'Mandatory final offers are due at the conference.'},
+  {no:'10455',cl:'J. Reyes',s:'WorkCover',what:'Ask the Regulator to review the decision',d:'Wed 3 Mar 2027',n:72,why:'WorkCover rejected the claim on 3 Dec 2026. A review must be asked for within 3 months.'},
+  {no:'10460',cl:'L. Nguyen',s:'CTP',what:'Claim notice to the insurer',d:'Wed 10 Mar 2027',n:79,why:'Accident 10 Jun 2026, 9 months. First lawyer meeting not yet recorded.'}];
+const dDrafts={
+  bianchi:['Letter to Toni Bianchi','Hi Toni,\n\nThank you for meeting with us on 24 November. Because you first saw a lawyer on that date, your Notice of Accident Claim needs to reach the insurer by Thursday 24 December. That is earlier than the 9-month date you may have read about.\n\nWe have filled in the form from what you told us. Could you check and sign it in your client portal today? It takes about 10 minutes, and we will lodge it the same day.\n\nKind regards,\nSam Lee\nGain Lawyers'],
+  patel:['Message to Rohan Patel','Hi Rohan,\n\nYour application for compensation needs to be lodged with WorkCover Queensland by Thursday 24 December, which is 6 months after your injury.\n\nWe have prepared it from your GP certificate and the incident report. Please check the details in your client portal and confirm, and we will lodge it for you. Once it is lodged, WorkCover can start looking at weekly payments and treatment.\n\nKind regards,\nSam Lee\nGain Lawyers'],
+  doyle:['File note for H. Doyle, matter 10118','File note, 21 Dec 2026, Gain AI draft for Jeremy Roche to check.\n\nThe fall happened on 21 Jan 2024, so the 3-year court time limit ends on 21 Jan 2027. The pre-court steps under the Personal Injuries Proceedings Act are not finished (compulsory conference not yet held).\n\nOptions for the supervising lawyer:\n1. Ask the respondent to agree in writing to extend the time.\n2. Start proceedings before 21 Jan 2027 and ask the court for leave to continue, with the pre-court steps then completed.\n\nRecommend a decision by Mon 4 Jan 2027, with the office closed over Christmas.']};
+let dFilter='All',dOpen='';
+function drawDl(){
+  if(!$('dlist'))return;
+  $('dfilt').innerHTML=['All','CTP','WorkCover','Public liability'].map(f=>`<button class="btn sm" data-df="${f}" aria-pressed="${f===dFilter}">${f}</button>`).join('');
+  const rows=dls.filter(r=>(scanned||!r.scanOnly)&&(dFilter==='All'||r.s===dFilter));
+  rows.sort((a,b)=>((scanned||!a.pre)?a.n:a.pre.n)-((scanned||!b.pre)?b.n:b.pre.n));
+  $('dlist').innerHTML=rows.map(r=>{const pre=!scanned&&r.pre;const n=pre?r.pre.n:r.n,d=pre?r.pre.d:r.d,w=pre?r.pre.what:r.what;const c=r.caught&&scanned;
+    return `<div class="dline ${n<=7?'u':n<=21?'m':''}${c?' caught':''}"><div class="days">${n}<small>days</small></div><div><b>${esc(r.cl)}</b> <span class="mut small">· ${r.no} · ${r.s}</span>${c?' <span class="chip r">Caught by Gain AI</span>':''}<div>${esc(w)}: <b>${d}</b></div><div class="why">${esc(pre?'In the diary as 9 months from the accident.':r.why)}</div></div>
+    ${r.draft&&(scanned||!r.pre)?`<button class="btn sm o" data-dd="${r.draft}">Draft it</button>`:r.go==='mail'?'<button class="btn sm" data-go="mail" data-mail="ngm">Open reply</button>':r.go==='lead'?'<button class="btn sm" data-go="leads" data-lead="hollis">Open</button>':`<button class="btn sm" data-go="matters" data-matter="${r.no}">Open</button>`}</div>`}).join('')+
+    (scanned?'':'<div class="row small mut" style="padding:6px 2px">Not checked against the rules yet today. <button class="btn sm" data-go="matters" data-act="scan">Check key dates now</button></div>');
+}
+$('dfilt').addEventListener('click',e=>{const b=e.target.closest('[data-df]');if(b){dFilter=b.dataset.df;drawDl()}});
+$('dlist').addEventListener('click',e=>{const b=e.target.closest('[data-dd]');if(b)openDraft(b.dataset.dd)});
+async function openDraft(k){
+  dOpen=k;const id=start('dd');const [t,x]=dDrafts[k];
+  $('ddraft').hidden=false;$('ddt').textContent=t;$('ddok').disabled=false;$('ddmsg').textContent='Gain AI is writing…';$('ddx').contentEditable='false';
+  scrollTo_($('ddraft'));await type($('ddx'),x,240,'dd',id);if(alive('dd',id))$('ddmsg').textContent='Ready for Jeremy to check.';
+}
+$('ddok').onclick=()=>{T.dd=(T.dd||0)+1;$('ddx').textContent=dDrafts[dOpen][1];$('ddok').disabled=true;$('ddmsg').textContent='Approved and saved to the matter in Actionstep. Demo: nothing sent.'};
+$('ddedit').onclick=()=>{T.dd=(T.dd||0)+1;if(!$('ddx').textContent)$('ddx').textContent=dDrafts[dOpen][1];$('ddx').contentEditable='true';$('ddx').focus();$('ddmsg').textContent='Edit the draft directly.'};
+$('ddclose').onclick=()=>{T.dd=(T.dd||0)+1;$('ddraft').hidden=true};
+
+/* new records */
+const recs=[
+  {no:'10377',cl:'Daniel Kowalski',doc:'Bayview Physiotherapy (fictional), treatment summary',pg:'pp.215-218, 4 pages',sum:'Physio restarted in October. Shoulder pain 5/10 with overhead work. Lifting still limited to 10 kg. The physio supports the surgeon\'s plan.',ent:[
+    {k:'k1',d:'14 Dec 2026',t:'Physio: shoulder 5/10 overhead, lifting limit 10 kg continues.',q:'Reassessment 14/12/26: R shoulder <mark>pain 5/10 with sustained overhead tasks</mark>. Lifting restriction of 10 kg remains appropriate.'},
+    {k:'k2',d:'14 Dec 2026',t:'Physio supports arthroscopy and expects 12 weeks of rehab after it.',q:'Conservative management has plateaued. <mark>I support the surgical opinion</mark> and anticipate around 12 weeks of post-operative rehabilitation.'}]},
+  {no:'10402',cl:'R. Patel',doc:'GP notes, Dr F. Osei (fictional)',pg:'22 pages',sum:'Back injury lifting stock on 24 Jun 2026. The notes also show a back complaint in 2024. Expect WorkCover to ask about it, so a note is suggested for the file.',ent:[
+    {k:'p1',d:'24 Jun 2026',t:'GP: acute lower back pain after lifting boxes at work. Off work 2 weeks.',q:'Lifting boxes of stock at work today, <mark>sudden onset lower back pain</mark>. Unfit for work 2 weeks. WorkCover certificate issued.'},
+    {k:'p2',d:'3 Mar 2024',t:'GP: earlier lower back strain, settled in 3 weeks. Flag for the file.',flag:1,q:'<mark>Lower back strain</mark> after weekend sport. Settled with physio, <mark>full recovery at 3 weeks</mark>.'}]},
+  {no:'10066',cl:'M. Tran',doc:'Bayview Hospital (fictional), discharge summary',pg:'9 pages',sum:'Second wrist operation on 2 Dec went well. Discharged the next day. Hand therapy for 8 weeks. Update the damages before the conference on 3 Feb.',ent:[
+    {k:'t1',d:'2 Dec 2026',t:'Revision surgery to the left wrist. No complications.',q:'Procedure: <mark>revision ORIF left distal radius</mark>. No intraoperative complications.'},
+    {k:'t2',d:'3 Dec 2026',t:'Discharged. Hand therapy for 8 weeks, review in 6 weeks.',q:'Discharged day 1 post-op. <mark>Hand therapy for 8 weeks</mark>. Review in fracture clinic at 6 weeks.'}]},
+  {no:'10118',cl:'H. Doyle',doc:'Orthopaedic report, Dr K. Lindqvist (fictional)',pg:'14 pages',sum:'Knee injury from the fall is now stable. Assessed at 8% impairment of the lower limb. Future knee replacement is possible within 10 years. This supports the claim, but the court time limit on 21 Jan 2027 comes first.',ent:[
+    {k:'d1',d:'7 Dec 2026',t:'Specialist: knee stable, 8% lower limb impairment.',q:'Condition has reached maximum medical improvement. <mark>8% lower extremity impairment</mark>.'},
+    {k:'d2',d:'7 Dec 2026',t:'Specialist: knee replacement likely within 10 years.',flag:1,q:'There is a <mark>reasonable likelihood of total knee replacement within 10 years</mark>, accelerated by the injury.'}]}];
+const entState={},recDone={};
+function drawRecs(){
+  if(!$('recs'))return;
+  $('recs').innerHTML=recs.map((r,i)=>`<div class="rec${recDone[i]?' done':''}"><div class="row"><b>${esc(r.cl)}</b><span class="mut small">· ${r.no}</span><span class="chip">${esc(r.doc)}</span><span class="chip">${r.pg}</span><span class="sp"></span>${recDone[i]?'<span class="chip g">Reviewed</span>':`<button class="btn sm" data-rd="${i}">Mark record reviewed</button>`}</div>
+    <p class="small" style="margin:8px 0"><b>Gain AI summary:</b> ${esc(r.sum)}</p>
+    ${r.ent.map(x=>{const st=entState[x.k];return `<div class="ent${st?' '+st:''}"><span class="d">${x.d}</span><span class="w">${x.flag?'<span class="chip o">Flag</span> ':''}${esc(x.t)}</span><button class="src" data-k="${x.k}">Source</button>${st?`<span class="tiny mut">${st==='added'?'Added to chronology':'Skipped'}</span><button class="btn sm" data-eu="${x.k}">Undo</button>`:`<button class="btn sm o" data-ea="${x.k}">Add to chronology</button><button class="btn sm" data-es="${x.k}">Skip</button>`}</div>`}).join('')}</div>`).join('');
+  const left=recs.length-Object.keys(recDone).length,added=Object.values(entState).filter(v=>v==='added').length;
+  $('recN').textContent=left?left+' to review':'All reviewed';$('entN').textContent=added+' added to chronologies';
+}
+$('recs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.ea)entState[d.ea]='added';else if(d.es)entState[d.es]='skipped';else if(d.eu)delete entState[d.eu];else if(d.rd!==undefined)recDone[d.rd]=1;else return;drawRecs()});
+document.addEventListener('click',e=>{const b=e.target.closest('.src[data-k]');if(!b)return;let x,r;recs.forEach(rr=>rr.ent.forEach(ee=>{if(ee.k===b.dataset.k){x=ee;r=rr}}));if(!x)return;
+  $('mt').textContent=r.doc+' · '+x.d;$('mp').innerHTML=x.q;$('modal').classList.add('on');$('mx').focus()});
+
+/* ---------- mail (Outlook) ---------- */
+const mails=[
+  {id:'ngm',from:'Northgate Mutual Claims (fictional)',addr:'claims@northgate-mutual.example',time:'7:58am',sub:'Kowalski - request for information - NGM-4471902',m:'10377',
+   body:`Dear Jeremy,
+
+Further to our letter of 9 November 2026 admitting liability, please provide the following by 24 December 2026:
+
+1. Twelve months of the claimant's payslips before the accident.
+2. The report of the treating orthopaedic surgeon, Dr S. Okoye.
+
+Once received we will consider rehabilitation funding for the recommended surgery.
+
+Kind regards,
+Claims Officer, Northgate Mutual (fictional)`,
+   ai:['Matched to <b>Matter 10377, Daniel Kowalski</b> by claim number. Filed in Actionstep.','<b>Key date:</b> insurer wants the documents by Thu 24 Dec. Diarised with a reminder on Wed 23 Dec.','Found both documents already on the matter: payslips (12 months) and Dr Okoye\'s report of 4 Nov.','Noted the insurer may fund the surgery. Flagged for the damages schedule.'],
+   draft:`Dear Claims Officer,
+
+Thank you for your email about Daniel Kowalski's claim (NGM-4471902).
+
+Please find attached:
+1. Daniel's payslips for the 12 months before the accident.
+2. Dr S. Okoye's report dated 4 November 2026.
+
+Dr Okoye recommends arthroscopic surgery. We ask that Northgate Mutual confirm funding for the surgery and the rehabilitation that follows, so that Daniel can proceed without delay.
+
+Kind regards,
+Jeremy Roche
+Gain Lawyers`,altn:'Tighten',alt:`Dear Claims Officer,
+
+Attached for NGM-4471902: Daniel Kowalski's payslips (12 months) and Dr S. Okoye's report of 4 November 2026.
+
+Please confirm funding for the recommended surgery and rehabilitation.
+
+Kind regards,
+Jeremy Roche
+Gain Lawyers`},
+  {id:'ime',from:'Brisbane Medico-Legal Bookings (fictional)',addr:'bookings@bml.example',time:'7:31am',sub:'Appointment confirmed - D. Kowalski - Dr P. Hartley - 12 Jan 2027',m:'10377',
+   body:`Hello,
+
+We confirm the following medico-legal appointment, as requested by Gain Lawyers:
+
+Patient: Daniel Kowalski
+Doctor: Dr P. Hartley, orthopaedic surgeon
+Date: Tuesday 12 January 2027, 10:00am
+Place: Level 4, Spring Hill (address on the attached letter)
+
+Please ask the patient to bring photo ID and any scans.
+
+Bookings team`,
+   ai:['Matched to <b>Matter 10377, Daniel Kowalski</b>. Filed in Actionstep.','<b>Key date:</b> Tue 12 Jan 2027, 10:00am. Added to the matter and to Jeremy\'s Outlook calendar.','Wrote a plain-English explanation for Daniel\'s client portal. <b>Waiting for Jeremy\'s approval.</b>','Reminder: travel to the appointment can go on the claim. Asked Daniel to keep receipts.'],
+   draft:`Hi Daniel,
+
+We've booked an appointment for you with Dr P. Hartley, an orthopaedic surgeon, on Tuesday 12 January at 10:00am in Spring Hill.
+
+Dr Hartley will examine your shoulder and write a report for your claim. It isn't treatment, and he won't be your doctor.
+
+Please bring photo ID, your MRI scans and a list of your medicines. Keep any parking or travel receipts, because we can claim them.
+
+Jeremy`,portal:1,altn:'Shorter',alt:`Hi Daniel,
+
+Your specialist appointment is on Tuesday 12 January at 10:00am with Dr P. Hartley in Spring Hill. It's a check of your shoulder for your claim, not treatment. Please bring photo ID and your MRI scans.
+
+Jeremy`},
+  {id:'hollis',from:'Tegan Hollis',addr:'tegan.h@example.com',time:'6:50am',sub:'Photos of my car',m:'lead',
+   body:`Hi, I just did the claim check on your website. Here are 3 photos of the back of my car from the night of the accident. The other car was a white ute.
+
+Tegan`,
+   ai:['Matched to the new <b>Free Claim Check enquiry from Tegan Hollis</b> in the CRM.','3 photos saved to her enquiry. The damage is to the rear, which supports her account.','No key dates in this email. Her notice deadline (Thu 7 Jan 2027) is already on the enquiry.'],
+   draft:`Hi Tegan,
+
+Thank you for the photos. They're on your file. I'll call you before 9:30am this morning to talk through your claim and Mila's.
+
+Jeremy Roche
+Gain Lawyers`,altn:'Tighten',alt:`Hi Tegan,
+
+Thanks for the photos. They're saved to your file and they help show the car was hit from behind. Jeremy will call you before 9:30am.
+
+Gain Lawyers`},
+  {id:'wc',from:'WorkCover Queensland (demo)',addr:'noreply@workcover-demo.example',time:'6:12am',sub:'Reasons for decision - J. Reyes',m:'10455',
+   body:`Please find attached the reasons for our decision of 3 December 2026 not to accept the application for compensation lodged for Mr J. Reyes.
+
+If you disagree with this decision, you can apply for a review by the Workers' Compensation Regulator.`,
+   ai:['Matched to <b>Matter 10455, J. Reyes</b>. Filed in Actionstep.','<b>Checked the key date:</b> the decision is dated 3 Dec 2026, so a review application is due within 3 months, by Wed 3 Mar 2027. Already in the diary.','Summarised the reasons: WorkCover says the injury didn\'t arise out of employment. Draft review grounds started from the file notes.'],
+   draft:`Hi J.,
+
+WorkCover has sent its written reasons for not accepting your claim. In short, it says your injury didn't happen because of your work.
+
+We think there are good grounds to ask the Workers' Compensation Regulator to review that decision. We have until 3 March 2027, but we'd like to lodge well before then. I'll call you this week to go through it.
+
+Jeremy`,altn:'Plain English',alt:`Hi J.,
+
+WorkCover has said no to your claim. It doesn't think your injury was caused by your work.
+
+We think it got this wrong, and we can ask for the decision to be looked at again. We have until 3 March, but we'll do it sooner. I'll call you this week.
+
+Jeremy`},
+  {id:'physio',from:'Bayview Physiotherapy (fictional)',addr:'admin@bayview-physio.example',time:'Sun 4:40pm',sub:'Treatment summary - Daniel Kowalski',m:'10377',
+   body:`Please find attached a treatment summary for Daniel Kowalski covering 7 December to 18 December 2026 (4 pages).`,
+   ai:['Matched to <b>Matter 10377</b>. Added to the medical records bundle as pages 215 to 218.','Chronology updated: physio resumed on 7 Dec, 3 sessions, pain 5/10 with lifting.','Closes part of the "records still missing" item.'],draft:''},
+  {id:'mpb',from:'Services Australia (demo)',addr:'compensation-recovery@demo.example',time:'Sun 2:15pm',sub:'Notice of past benefits - M. Tran',m:'10066',
+   body:`Notice of past benefits for M. Tran. Medicare benefits paid in connection with the injury: $3,412.60. This amount must be repaid from any compensation.`,
+   ai:['Matched to <b>Matter 10066, M. Tran</b>. Filed in Actionstep.','Added the $3,412.60 Medicare refund to the settlement figures for the compulsory conference on Wed 3 Feb 2027.','Updated the net-to-client estimate in the conference pack.'],draft:''},
+  {id:'tranq',from:'Mei Lin Tran',addr:'meilin.t@example.com',time:'Sun 8:15pm',sub:'Do I have to go to this doctor?',m:'10066',
+   body:`Hi Jeremy,
+
+I got a letter saying I have to see a doctor the insurer picked on 14 January. Do I have to go? I'm a bit nervous about it and I don't know what they will ask.
+
+Thanks,
+Mei Lin`,
+   ai:['Matched to <b>Matter 10066, M. Tran</b>. Filed in Actionstep.','Found the insurer\'s letter of 11 Dec on the file: an independent medical examination on Thu 14 Jan 2027. Already in the diary.','Checked the file: a claimant generally has to attend a reasonable examination the insurer arranges, at the insurer\'s cost.','Drafted a reply. A plain-English version is one click away.'],
+   draft:`Dear Mei Lin,
+
+Thank you for your email. Under the Motor Accident Insurance Act, the insurer may ask you to attend a medical examination with a doctor it chooses, at its own cost. It is important that you attend, as not attending may delay your claim.
+
+The appointment is on Thursday 14 January 2027. The doctor will ask about the accident, your injuries and your treatment, and will examine your wrist. Please answer honestly and do not overstate or understate your symptoms.
+
+I will call you before the appointment to talk it through.
+
+Kind regards,
+Jeremy Roche
+Gain Lawyers`,altn:'Plain English',alt:`Hi Mei Lin,
+
+Yes, please go. The insurer is allowed to ask you to see its own doctor, and it pays for it. If you don't go, your claim can be held up.
+
+The doctor will ask what happened, how your wrist is, and what treatment you've had, and will look at your wrist. Just tell them how things really are.
+
+I'll give you a call before the 14th so you know what to expect.
+
+Jeremy`},
+  {id:'corbett',from:'Corbett & Ng Lawyers (fictional)',addr:'litigation@corbettng.example',time:'Sun 5:02pm',sub:'Tran - compulsory conference 3 February 2027',m:'10066',
+   body:`Dear Colleague,
+
+We act for the insurer in this matter. We propose the compulsory conference proceed at our offices on Wednesday 3 February 2027 at 10:00am. Please confirm your client's attendance and provide your client's updated statement of loss and damage by 20 January 2027.
+
+Yours faithfully,
+Corbett & Ng Lawyers (fictional)`,
+   ai:['Matched to <b>Matter 10066, M. Tran</b>. Filed in Actionstep.','<b>Key dates:</b> conference Wed 3 Feb 2027, 10:00am. Updated statement of loss by Wed 20 Jan 2027. Both diarised.','Checked the matter: the second wrist operation on 2 Dec and the Medicare notice of $3,412.60 must go into the updated figures.','Jeremy\'s calendar is free on 3 Feb. Drafted a reply confirming.'],
+   draft:`Dear Colleagues,
+
+Thank you for your email. We confirm that our client, Ms Tran, will attend the compulsory conference at your offices on Wednesday 3 February 2027 at 10:00am.
+
+Our client's updated statement of loss and damage will be provided by 20 January 2027. Please note our client underwent further surgery on 2 December 2026, and the updated statement will include the costs and losses arising from it.
+
+Yours faithfully,
+Jeremy Roche
+Gain Lawyers`,altn:'Tighten',alt:`Dear Colleagues,
+
+We confirm Ms Tran will attend the compulsory conference at your offices on Wednesday 3 February 2027 at 10:00am. Her updated statement of loss and damage, including her surgery of 2 December 2026, will follow by 20 January 2027.
+
+Yours faithfully,
+Jeremy Roche
+Gain Lawyers`},
+  {id:'qps',from:'Queensland Police Service (demo)',addr:'records@qps-demo.example',time:'Sun 1:30pm',sub:'Traffic crash report - T. Bianchi - 2 June 2026',m:'10291',
+   body:`The traffic crash report you requested is attached (3 pages). The other driver was issued an infringement notice for failing to give way.`,
+   ai:['Matched to <b>Matter 10291, T. Bianchi</b>. Filed in Actionstep.','<b>Liability:</b> the other driver was fined for failing to give way. This supports Bianchi\'s claim.','Added the report details to the claim notice that is due on Thu 24 Dec.'],draft:''},
+  {id:'abara',from:'Gain website (enquiry form)',addr:'enquiries@gain-demo.example',time:'Sun 11:42pm',sub:'New enquiry - Ruth Abara - car accident',m:'lead',lid:'abara',lname:'Ruth Abara',
+   body:`Name: Ruth Abara
+Phone: 0413 555 207
+Message: I was hit on the Bruce Highway near Caboolture on 2 November. My neck and shoulder are still sore and I've had two weeks off work. I'm not sure if I can claim. Can someone call me?`,
+   ai:['Created a <b>new enquiry for Ruth Abara</b> in the CRM and scored it 84.','<b>Scheme:</b> CTP. The 1-month rule starts when she first sees a lawyer, so the claim notice should go in soon after the first call.','Found a free slot in Jeremy\'s calendar at 11:00am and drafted a reply offering it.'],
+   draft:`Hi Ruth,
+
+Thank you for contacting Gain Lawyers. I'm sorry to hear about your accident.
+
+From what you've told us, you may be able to make a claim. I'd like to call you today at 11:00am for a free, no-obligation chat about what happened. If that time doesn't suit, just reply with a better time.
+
+Kind regards,
+Jeremy Roche
+Gain Lawyers`,altn:'Tighten',alt:`Hi Ruth,
+
+Thanks for getting in touch. It sounds like you may be able to claim. Can I call you at 11:00am today for a free chat? If that doesn't suit, reply with a better time.
+
+Jeremy Roche
+Gain Lawyers`},
+  {id:'btran',from:'Bayview Hospital accounts (fictional)',addr:'accounts@bayview-hosp.example',time:'Fri 4:05pm',sub:'Account - M. Tran - surgery 2 December',m:'10066',
+   body:`Please find attached our account of $8,940.00 for Ms M. Tran's surgery on 2 December 2026. Payment is due within 30 days.`,
+   ai:['Matched to <b>Matter 10066, M. Tran</b>. Filed in Actionstep.','Added $8,940.00 to the treatment expenses for the conference figures.','Liability is admitted on this claim, so the insurer can be asked to pay the account directly. Drafted the request.'],
+   draft:`Dear Colleagues,
+
+Please find attached Bayview Hospital's account of $8,940.00 for our client's surgery on 2 December 2026. Liability having been admitted, we ask that your client pay the account directly to the hospital and confirm when it has done so.
+
+Yours faithfully,
+Jeremy Roche
+Gain Lawyers`,altn:'Tighten',alt:`Dear Colleagues,
+
+Attached is Bayview Hospital's account of $8,940.00 for Ms Tran's surgery on 2 December 2026. As liability is admitted, please pay it directly and confirm once paid.
+
+Yours faithfully,
+Jeremy Roche
+Gain Lawyers`}];
+let openMailId='';const filedMail=new Set();
+function drawMlist(){$('mlist').innerHTML=mails.map(m=>`<div class="mi${m.id===openMailId?' sel':''}${filedMail.has(m.id)?'':' unread'}" data-id="${m.id}" role="button" tabindex="0"><div class="f"><b>${esc(m.from)}</b><span class="mut">${m.time}</span></div><div class="sub">${esc(m.sub)}</div><div class="pv">${esc(m.body.split('\n').find(x=>x.trim()&&!/^(Dear|Hi|Hello)/.test(x))||'')}</div><div class="tg">${filedMail.has(m.id)?`<span class="chip g">✓ ${m.m==='lead'?'CRM enquiry':'Matter '+m.m}</span>`:'<span class="chip">Filing…</span>'}</div></div>`).join('')}
+$('mlist').addEventListener('click',e=>{const d=e.target.closest('.mi');if(d)openMail(d.dataset.id)});
+$('mlist').addEventListener('keydown',e=>{if(e.key==='Enter'){const d=e.target.closest('.mi');if(d)openMail(d.dataset.id)}});
+let drafts=0;
+async function openMail(id){
+  const m=mails.find(x=>x.id===id);if(!m)return;openMailId=id;$('read').dataset.id=id;if(cur!=='mail')show('mail');drawMlist();
+  $('read').innerHTML=`<div class="hd"><b>${esc(m.sub)}</b><div class="small mut" style="margin-top:4px">${esc(m.from)} &lt;${esc(m.addr)}&gt; · ${m.time}</div></div><div class="body">${esc(m.body)}</div>${m.draft?`<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><div class="row"><b class="small">Reply drafted by Gain AI</b><span class="sp"></span><span class="chip">Not sent</span></div><div class="draft" id="mdraft" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="btn sm o" id="mApprove">${m.portal?'Approve for the portal':'Approve and send'}</button><button class="btn sm" id="mAlt" aria-pressed="false">${m.altn||'Plain English'}</button><button class="btn sm" id="mEdit">Edit</button><button class="btn sm" id="mDis">Dismiss</button><button class="btn sm" data-claude="${m.id==='hollis'?2:1}">✦ Improve with Claude 🔒</button></div><div class="row" style="margin-top:6px"><span class="small mut" id="mMsg"></span></div></div>`:''}`;
+  $('addin').innerHTML=`<h4>✦ Gain AI</h4><div class="steps" id="ai1"></div>`;
+  const kid=start('mail');const first=!filedMail.has(id);
+  for(const a of m.ai){if(!alive('mail',kid))return;if(first)await stepLine($('ai1'),a,480);else $('ai1').insertAdjacentHTML('beforeend','<div class="step"><span class="spin ok"></span><div>'+a+'</div></div>')}
+  if(!alive('mail',kid))return;
+  filedMail.add(id);drawMlist();
+  if(id==='ime'){imeFiled=true;queueImeApproval()}
+  $('addin').insertAdjacentHTML('beforeend',`<div class="box" style="margin-top:10px"><b>${m.m==='lead'?'CRM':'Actionstep'}</b><div class="mut">${m.m==='lead'?'Enquiry: '+(m.lname||'Tegan Hollis'):'Matter '+m.m}</div><button class="btn sm" style="margin-top:6px" data-go="${m.m==='lead'?'leads':'matters'}" ${m.m==='lead'?'data-lead="'+(m.lid||'hollis')+'"':'data-matter="'+m.m+'"'}>Open</button></div>`);
+  if(m.draft){
+    const txt=()=>altOn[id]?m.alt:m.draft;
+    if(first)await type($('mdraft'),m.draft,300,'mail',kid);else $('mdraft').textContent=txt();
+    if(!alive('mail',kid))return;
+    if(first){drafts++;$('draftN').textContent=drafts}
+    $('mAlt').setAttribute('aria-pressed',!!altOn[id]);
+    $('mAlt').onclick=async()=>{if(mState[id])return;altOn[id]=!altOn[id];$('mAlt').setAttribute('aria-pressed',altOn[id]);const k2=start('mail');$('mMsg').textContent='Gain AI is rewriting…';await type($('mdraft'),txt(),400,'mail',k2);if(alive('mail',k2))$('mMsg').textContent=altOn[id]?(m.altn||'Plain English')+' version. Press again for the original.':'Original version.'};
+    $('mEdit').onclick=()=>{if(mState[id])return;T.mail++;$('mdraft').textContent=txt();$('mdraft').contentEditable='true';$('mdraft').focus();$('mMsg').textContent='Edit the reply directly.'};
+    $('mApprove').onclick=()=>{T.mail++;$('mdraft').textContent=txt();setMail(id,'ok');if(m.portal)approveIme()};
+    $('mDis').onclick=()=>{T.mail++;setMail(id,'dis')};
+    paintMail(id);
+  }
+}
+const mState={},altOn={};
+function setMail(id,st){if(st)mState[id]=st;else delete mState[id];paintMail(id);drawIbx()}
+function paintMail(id){
+  if(!$('mApprove')||openMailId!==id)return;const m=mails.find(x=>x.id===id),st=mState[id];
+  ['mApprove','mAlt','mEdit','mDis'].forEach(b=>$(b).disabled=!!st);$('mdraft').contentEditable='false';$('mdraft').style.opacity=st==='dis'?.45:1;
+  if(!st){$('mMsg').textContent='';return}
+  $('mMsg').innerHTML=(st==='ok'?(m.portal?'Approved. It now shows in Daniel\'s portal. <button class="btn sm" data-go="portal">See it</button>':'Approved and filed to '+(m.m==='lead'?'the enquiry':'Matter '+m.m)+'. In this demo nothing is sent.'):'Dismissed. Gain AI won\'t draft for this thread again unless asked.')+' <button class="btn sm" id="mUndo">Undo</button>';
+  $('mUndo').onclick=()=>{if(st==='ok'&&m.portal){$('mMsg').textContent='The portal update stays approved in this demo.';return}setMail(id,'')};
+}
+function drawIbx(){const v=Object.values(mState),a=v.filter(x=>x==='ok').length,d=v.filter(x=>x==='dis').length,w=mails.filter(m=>m.draft).length-a-d;
+  if($('ibx'))$('ibx').innerHTML=`<span class="chip o">${w} drafts to check</span>${a?`<span class="chip g">${a} approved</span>`:''}${d?`<span class="chip">${d} dismissed</span>`:''}`}
+
+/* ---------- portal ---------- */
+const pSteps=[['You signed up with Gain','12 May'],['We lodged your claim with the insurer','18 May'],['The insurer confirmed your claim','29 May'],['The insurer accepted responsibility for the accident','9 Nov'],['Gathering your medical evidence','We are here'],['Specialist reports once your shoulder settles',''],['Meeting with the insurer to settle',''],['Settlement and payment','']];
+$('pSteps').innerHTML=pSteps.map((s,i)=>`<div class="${i<4?'d':i===4?'c':''}"><i></i><span>${s[0]}${s[1]?' <span class="mut" style="font-weight:500">· '+s[1]+'</span>':''}</span></div>`).join('');
+let imeApproved=false;
+function queueImeApproval(){if(imeApproved)return;$('pApproveTxt').innerHTML='<b>Appointment explanation for Daniel</b><br>Tue 12 Jan 2027, Dr P. Hartley. Written by Gain AI from the booking email.<div class="row" style="margin-top:8px"><button class="btn sm o" id="pAp">Approve for the portal</button></div>';$('pAp').onclick=approveIme}
+function approveIme(){imeApproved=true;imeFiled=true;mState.ime='ok';drawIbx();
+  $('pIme').innerHTML='<h3>Coming up</h3><div class="row"><span class="chip o">Tue 12 Jan, 10:00am</span></div><p style="margin-top:6px"><b>Appointment with Dr P. Hartley</b>, an orthopaedic surgeon, in Spring Hill. He will examine your shoulder and write a report for your claim. It isn\'t treatment.</p><p class="mut" style="margin-top:6px">Bring photo ID, your MRI scans and a list of your medicines. Keep travel receipts.</p><p class="tiny mut" style="margin-top:6px">Approved by Jeremy</p>';
+  $('pApproveTxt').innerHTML='✓ Appointment explanation approved and published to Daniel\'s portal.';
+  const q=$('q4');if(q){q.querySelector('.w b').textContent='Client portal updates approved';q.querySelector('button').textContent='See portal';q.querySelector('button').dataset.go='portal';q.querySelector('button').removeAttribute('data-mail')}}
+let rc=0;
+$('upload').onclick=async()=>{
+  const id=start('up');const r=['Pharmacy receipt · 18 Dec','Parking at physio · 16 Dec'][rc%2],amt=['$46.80','$12.00'][rc%2];rc++;
+  const el=document.createElement('div');el.className='step';el.innerHTML='<span class="spin"></span><div>Reading the receipt…</div>';$('rcpts').appendChild(el);
+  await wait(900);if(!alive('up',id)){}
+  el.innerHTML=`<span class="spin ok"></span><div><b>${r} · ${amt}</b><br><span class="mut">Added to your claim. Jeremy will confirm it.</span></div>`;
+  $('pBehind').insertAdjacentHTML('beforeend',`<div class="step"><span class="spin ok"></span><div><b>Receipt read:</b> ${r}, ${amt}. Added to the expenses list on Matter 10377, marked for Jeremy to confirm.</div></div>`);
+};
+const answers={pay:['When will I get paid?','Claims like yours usually settle once your shoulder has stopped changing and the specialist reports are in. The timing depends on your recovery, so Jeremy will talk you through it. I\'ve asked Jeremy to call you this week.'],ime:['What is the appointment?',()=>imeApproved?'It\'s on Tuesday 12 January at 10:00am with Dr P. Hartley, an orthopaedic surgeon. He\'ll examine your shoulder and write a report for your claim. It isn\'t treatment. The details are under Coming up.':'Jeremy is arranging an appointment with a specialist for a report on your shoulder. You\'ll see it here as soon as it\'s confirmed.']};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-ask]');if(!b)return;const a=answers[b.dataset.ask];
+  $('chat').insertAdjacentHTML('beforeend',`<div class="msg me">${esc(a[0])}</div>`);const d=document.createElement('div');d.className='msg them';$('chat').appendChild(d);
+  await type(d,typeof a[1]==='function'?a[1]():a[1],200)});
+
+/* client updates due */
+const cus=[
+  {id:'tran',cl:'M. Tran',no:'10066',days:22,pulled:['Surgery on 2 Dec went well (hospital discharge summary)','Conference date set: Wed 3 Feb 2027 (Corbett & Ng email)','Medicare refund of $3,412.60 noted (Services Australia)'],
+   d:'Hi Mei Lin,\n\nA quick update on your claim. We have your hospital report from your surgery on 2 December, and we are glad it went well.\n\nThe meeting with the insurer\'s lawyers to try to settle your claim is set for Wednesday 3 February 2027. Before then we will update the figures for your claim, including the cost of the surgery, and go through them with you.\n\nI\'ll call you in early January to prepare.\n\nSam',
+   alt:'Hi Mei Lin,\n\nGood news: your surgery report is in, and the meeting to settle your claim is booked for Wednesday 3 February. I\'ll call you in early January to get ready for it.\n\nSam'},
+  {id:'reyes',cl:'J. Reyes',no:'10455',days:19,pulled:['WorkCover decision dated 3 Dec 2026: claim not accepted','Review must be asked for by Wed 3 Mar 2027','GP report requested on 10 Dec, not yet received'],
+   d:'Hi J.,\n\nI wanted to let you know where things are up to. WorkCover has decided not to accept your claim, and we are preparing to ask the Workers\' Compensation Regulator to review that decision. We have until 3 March 2027.\n\nWe have asked your GP for a report to support the review and are waiting on it. There is nothing you need to do right now.\n\nSam',
+   alt:'Hi J.,\n\nWe\'re getting ready to challenge WorkCover\'s decision, and we\'re waiting on a report from your GP to help. Nothing for you to do right now. I\'ll be in touch once the report arrives.\n\nSam'},
+  {id:'bianchi',cl:'T. Bianchi',no:'10291',days:28,pulled:['Police crash report received: other driver fined (QPS email)','Claim notice due Thu 24 Dec (caught by Gain AI)','Physio appointments continuing (portal receipts)'],
+   d:'Hi Toni,\n\nAn update on your claim. The police report has come in, and it shows the other driver was fined for failing to give way. That is helpful for your claim.\n\nYour claim notice needs to reach the insurer by Thursday 24 December. It is ready in your client portal for you to check and sign.\n\nSam',
+   alt:'Hi Toni,\n\nThe police report backs you up: the other driver was fined. Please check and sign your claim notice in the portal before Thursday 24 December so we can lodge it.\n\nSam'}];
+const cuSt={},cuAlt={};
+function drawCu(){
+  if(!$('cupd'))return;
+  $('cupd').innerHTML=cus.map(c=>{const st=cuSt[c.id];return `<div class="rec${st?' done':''}"><div class="row"><b>${esc(c.cl)}</b><span class="mut small">· Matter ${c.no}</span><span class="chip a">No update for ${c.days} days</span><span class="sp"></span>${st?`<span class="chip ${st==='ok'?'g':''}">${st==='ok'?'Approved for the portal':'Dismissed'}</span><button class="btn sm" data-cu="undo" data-id="${c.id}">Undo</button>`:''}</div>
+   <div class="small" style="margin:8px 0"><b>Pulled from the file:</b><ul style="margin:4px 0 0 18px">${c.pulled.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="draft" id="cu-${c.id}">${esc(cuAlt[c.id]?c.alt:c.d)}</div>
+   ${st?'':`<div class="row" style="margin-top:8px"><button class="btn sm o" data-cu="ok" data-id="${c.id}">Approve</button><button class="btn sm" data-cu="edit" data-id="${c.id}">Edit</button><button class="btn sm" data-cu="alt" data-id="${c.id}" aria-pressed="${!!cuAlt[c.id]}">Plain English</button><button class="btn sm" data-cu="dis" data-id="${c.id}">Dismiss</button></div>`}</div>`}).join('');
+  const left=cus.length-Object.keys(cuSt).length;$('cuN').textContent=left?left+' due':'All sent for approval';
+}
+$('cupd').addEventListener('click',async e=>{const b=e.target.closest('[data-cu]');if(!b)return;const c=cus.find(x=>x.id===b.dataset.id),a=b.dataset.cu;
+  if(a==='ok'||a==='dis'){cuSt[c.id]=a;drawCu()}else if(a==='undo'){delete cuSt[c.id];drawCu()}
+  else if(a==='edit'){const d=$('cu-'+c.id);d.contentEditable='true';d.focus()}
+  else if(a==='alt'){cuAlt[c.id]=!cuAlt[c.id];b.setAttribute('aria-pressed',cuAlt[c.id]);const id=start('cu'+c.id);await type($('cu-'+c.id),cuAlt[c.id]?c.alt:c.d,400,'cu'+c.id,id)}});
+
+/* ---------- private AI: Claude through the redactor ---------- */
+const presets=[
+  {l:'Summarise medical records',m:'10377',task:'Medical summary',
+   text:`Summarise the treatment history for my client Daniel Kowalski (DOB 3 March 1988, Medicare 2953 71842 1) of 14 Tewantin Street, Chermside QLD 4032, phone (07) 5550 1842, for his CTP claim NGM-4471902. Flag anything the insurer could use against him.
+
+ED 14 Apr 2026: left shoulder tenderness. Dr Mehta 20 Apr: right shoulder pain, off work 4 weeks. Physio May to Jul, 11 sessions. No treatment 18 Jul to 28 Sep. MRI 2 Oct: partial-thickness supraspinatus tear, mild AC joint wear. Dr Okoye 4 Nov: recommends arthroscopy.`,
+   ans:`Treatment summary: Daniel Kowalski
+
+• 14 Apr 2026: ambulance and ED after a rear-end crash. CT of the neck clear. ED notes record left shoulder tenderness.
+• 20 Apr: Dr Mehta records right shoulder pain. Off work 4 weeks, physio referral.
+• May to Jul: 11 physio sessions. Pain down from 7/10 to 4/10, 10 kg lifting limit.
+• 18 Jul to 28 Sep: no treatment for 10 weeks.
+• 2 Oct: MRI shows a partial-thickness supraspinatus tear and mild AC joint wear.
+• 4 Nov: Dr Okoye recommends arthroscopy, 6 to 8 weeks off work.
+
+What the insurer could use:
+1. Left shoulder in the ED notes, right everywhere after. Confirm with Daniel and the ED doctor.
+2. The 10-week gap. Get Daniel's explanation on record.
+3. The AC joint wear. Ask Dr Okoye whether the tear was caused by the crash.`},
+  {l:'Draft a reply to the insurer',m:'10377',task:'Insurer reply',
+   text:`Draft a reply to Northgate Mutual about claim NGM-4471902 for Daniel Kowalski. They asked for 12 months of payslips and the orthopaedic report by 24 December. We have both: the report is from Dr Okoye, dated 4 November 2026. Daniel's email is daniel.k@example.com. Keep it short and formal, and ask them to confirm funding for the surgery.`,
+   ans:`Dear Claims Officer,
+
+Re: Daniel Kowalski, claim NGM-4471902
+
+Thank you for your request. Please find attached Daniel Kowalski's payslips for the 12 months before the accident and the report of Dr Okoye dated 4 November 2026.
+
+Dr Okoye recommends arthroscopic surgery. We ask that you confirm funding for the surgery and the rehabilitation that follows.
+
+Kind regards,
+Jeremy Roche
+Gain Lawyers`},
+  {l:'Check a new enquiry',m:'Enquiry',task:'Enquiry check',
+   text:`Check this new enquiry. Tegan Hollis, born 19/08/1991, of 7 Ferndale Court, Mount Gravatt QLD 4122, phone (07) 5550 0190, was hit from behind on Logan Road on 7 October 2026 while stopped at lights. The other driver left the scene. Her daughter Mila Hollis, 6, was in the back seat. Neck and right shoulder pain, ED at Southside Hospital that night. Policelink report made. What claims does she have and what are the deadlines?`,
+   ans:`Tegan Hollis likely has a CTP claim against the Nominal Defendant, because the other vehicle wasn't identified.
+
+• Claim notice: for an unidentified vehicle, the Notice of Accident Claim must be lodged within 3 months of the accident, so by 7 January 2027.
+• Search: the Nominal Defendant needs a proper search for the driver. Ask about witnesses, dashcam and nearby CCTV now.
+• Mila Hollis: as a passenger she has her own claim. MAIC asks for children's claims to be lodged as soon as possible, and the court time limit generally runs to her 21st birthday.
+• Evidence: Policelink report, Southside Hospital ED records, GP and physio notes, payslips.
+
+Next step: call Tegan Hollis today and have the claim notice signed well before 7 January.`}];
+const POL=[['names','Names'],['dob','Dates of birth'],['ids','Medicare and Centrelink numbers'],['addr','Addresses'],['contact','Phone and email'],['claim','Claim numbers']];
+const pol={names:1,dob:1,ids:1,addr:1,contact:1,claim:1};
+$('pol').innerHTML=POL.map(p=>`<button data-p="${p[0]}" aria-pressed="true">${p[1]}</button>`).join('');
+$('pol').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pol[b.dataset.p]=pol[b.dataset.p]?0:1;b.setAttribute('aria-pressed',!!pol[b.dataset.p]);renderRed();resetAns()});
+$('presets').innerHTML=presets.map((p,i)=>`<button class="btn sm" data-pr="${i}">${p.l}</button>`).join('');
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setPreset(+b.dataset.pr)}});
+const nameGroups=[['Daniel Kowalski','Kowalski','Daniel'],['Tegan Hollis','Tegan'],['Mila Hollis','Mila'],['Dr A. Mehta','Dr Mehta'],['Dr S. Okoye','Dr Okoye'],['Dr P. Hartley','Dr Hartley']];
+const nameAlias={'Daniel Kowalski':['Michael Hartmann','Hartmann','Michael'],'Tegan Hollis':['Laura Pritchard','Laura'],'Mila Hollis':['Ava Pritchard','Ava'],'Dr A. Mehta':['Dr R. Castell','Dr Castell'],'Dr S. Okoye':['Dr J. Whitford','Dr Whitford'],'Dr P. Hartley':['Dr L. Brennan','Dr Brennan']};
+const surPool=['Ellery','Marsh','Talbot','Quinlan','Ashby','Corrigan'],firstPool=['Sarah','James','Emma','Ryan'];
+const aliasPool={EMAIL:['person.a@example.net','person.b@example.net','person.c@example.net'],PHONE:['(07) 5550 7731','(07) 5550 4418','0400 555 902'],MEDICARE:['4021 66310 7','5118 20457 3'],CRN:['908 117 342K','771 204 659B'],
+  ADDRESS:[['22 Banksia Street','22 Banksia Street, Kedron QLD 4031'],['9 Wattle Court','9 Wattle Court, Carindale QLD 4152'],['41 Grevillea Road','41 Grevillea Road, Stafford QLD 4053']]};
+function makeAlias(pre,real,i){
+  if(pre==='DOB')return /\//.test(real)?['11/06/1987','02/09/1990','27/01/1985'][i%3]:['11 June 1987','2 September 1990','27 January 1985'][i%3];
+  if(pre==='CLAIM'){if(/^Matter/.test(real))return 'Matter '+(20841+i);const [a,b]=real.split('-');return 'ZRTQ'.slice(0,a.length)+'-'+String(88103452+i*1117).slice(0,b.length)}
+  if(pre==='ADDRESS'){const a=aliasPool.ADDRESS[i%3];return /QLD|Qld|\d{4}$/.test(real)||real.includes(',')?a[1]:a[0]}
+  if(pre==='PERSON'){const m=real.match(/^(Dr|Mr|Mrs|Ms|Miss)\.? ([A-Z]\. ?)?/);return (m?m[1]+' '+(m[2]?'K. ':''):'')+surPool[i%surPool.length]}
+  const pool=aliasPool[pre];return pool?pool[i%pool.length]:'Stand-in '+(i+1);
+}
+const rules=[
+  {p:'contact',pre:'EMAIL',re:/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g},
+  {p:'contact',pre:'PHONE',re:/\(0\d\)\s?\d{4}\s?\d{4}|\b04\d{2}\s?\d{3}\s?\d{3}\b/g},
+  {p:'dob',pre:'DOB',re:/\b(?:DOB|date of birth|born)\s*:?\s*(\d{1,2}(?:\/\d{1,2}\/\d{2,4}| [A-Z][a-z]+ \d{4}))/gi,g:1},
+  {p:'ids',pre:'MEDICARE',re:/\b\d{4}\s\d{5}\s\d\b|\b\d{10}\b/g},
+  {p:'ids',pre:'CRN',re:/\b\d{3}\s?\d{3}\s?\d{3}[A-Z]\b/g},
+  {p:'claim',pre:'CLAIM',re:/\b[A-Z]{2,4}-\d{5,8}\b|\bMatter \d{5}\b/g},
+  {p:'addr',pre:'ADDRESS',re:/\b\d{1,4}\s[A-Z][a-z]+(?:\s[A-Z][a-z]+)?\s(?:Street|St|Road|Rd|Avenue|Ave|Court|Ct|Drive|Place|Pl|Crescent|Cres|Lane|Terrace|Tce)\b(?:,?\s[A-Z][a-z]+(?:\s[A-Z][a-z]+)?(?:\sQLD|\sQld)?\s\d{4})?/g},
+  {p:'names',pre:'PERSON',re:/\b(?:Dr|Mr|Mrs|Ms|Miss)\.? (?:[A-Z]\. ?)?[A-Z][a-z]+/g}];
+function detect(text){
+  const hits=[];
+  const add=(s,e,r,key,pre,p)=>{if(!hits.some(h=>s<h.e&&e>h.s))hits.push({s,e,real:text.slice(s,e),key,pre,p})};
+  nameGroups.forEach(g=>g.forEach(v=>{let i=-1;while((i=text.indexOf(v,i+1))>-1){const b=text[i-1],a=text[i+v.length];if((!b||!/\w/.test(b))&&(!a||!/\w/.test(a)))add(i,i+v.length,v,'N:'+g[0],'PERSON','names')}}));
+  rules.forEach(r=>{r.re.lastIndex=0;let m;while((m=r.re.exec(text))){let s=m.index,str=m[0];if(r.g){str=m[1];s=m.index+m[0].lastIndexOf(m[1])}
+    const grp=r.pre==='PERSON'&&nameGroups.find(g=>g.includes(str));
+    add(s,s+str.length,str,grp?'N:'+grp[0]:r.pre+':'+str.replace(/\s/g,''),r.pre,r.p)}});
+  hits.sort((a,b)=>a.s-b.s);
+  const n={},keyTok={},map=[];
+  hits.forEach(h=>{if(!keyTok[h.key]){n[h.pre]=(n[h.pre]||0)+1;keyTok[h.key]=h.pre+'_'+n[h.pre];map.push({tok:keyTok[h.key],key:h.key,pre:h.pre,p:h.p,variants:new Set()})}h.tok=keyTok[h.key];map.find(x=>x.tok===h.tok).variants.add(h.real)});
+  const cnt={};
+  map.forEach(m=>{const i=cnt[m.pre]=(cnt[m.pre]===undefined?0:cnt[m.pre]+1);m.vmap=new Map();
+    if(m.key.startsWith('N:')){const g=nameGroups.find(x=>x[0]===m.key.slice(2)),al=nameAlias[g[0]];g.forEach((v,j)=>{m.variants.add(v);m.vmap.set(v,al[j])})}
+    m.real=[...m.variants].sort((a,b)=>b.length-a.length)[0];
+    [...m.variants].forEach(v=>{if(!m.vmap.has(v))m.vmap.set(v,makeAlias(m.pre,v,i))});m.alias=m.vmap.get(m.real)});
+  hits.forEach(h=>{h.alias=map.find(x=>x.tok===h.tok).vmap.get(h.real)});
+  return {hits,map};
+}
+let R={hits:[],map:[]},aiRan=false,curPreset=0;
+function redHtml(text,hits,mode){
+  let o='',i=0;hits.forEach(h=>{o+=esc(text.slice(i,h.s));const on=pol[h.p];
+    if(mode==='mid')o+=on?`<span class="pii"><s>${esc(h.real)}</s></span> <span class="tok al">${esc(h.alias)}</span>`:`<span class="pii" title="Not swapped: switched off">${esc(h.real)}</span>`;
+    else o+=on?`<span class="tok al">${esc(h.alias)}</span>`:esc(h.real);
+    i=h.e});return o+esc(text.slice(i));
+}
+function renderRed(){
+  const t=$('prompt').value;R=detect(t);
+  const on=R.map.filter(m=>pol[m.p]).length;
+  $('redOut').innerHTML=redHtml(t,R.hits,'mid');$('sent').innerHTML=redHtml(t,R.hits,'out');
+  $('redN').textContent=on+' swapped';$('leakN').textContent=R.map.length;
+}
+let deb;$('prompt').addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>{renderRed();resetAns();curPreset=-1},200)});
+function resetAns(){start('ai');$('ans').textContent='Press Send to see Claude\'s answer.';$('ans').classList.remove('typing');$('vault').innerHTML='<span class="mut small">Empty until you send.</span>';['pl1','pl2','pl3','pl4'].forEach(p=>$(p).classList.remove('on'));$('aiMsg').textContent='';$('runAi').disabled=false}
+function setPreset(i){curPreset=i;$('prompt').value=presets[i].text;renderRed();resetAns();
+  [...$('presets').children].forEach((b,k)=>b.classList.toggle('o',k===i))}
+let PAIRS=[];
+function tokenise(s){PAIRS=[];R.map.filter(m=>pol[m.p]).forEach(m=>m.vmap.forEach((a,r)=>PAIRS.push([r,a])));let o=s;PAIRS.map((p,i)=>[p,i]).sort((x,y)=>y[0][0].length-x[0][0].length).forEach(([p,i])=>{o=o.split(p[0]).join('\u0000'+i+'\u0001')});return o}
+function tokHtml(s){return esc(s).replace(/\u0000(\d+)\u0001/g,(_,i)=>`<span class="tok al">${esc(PAIRS[i][1])}</span>`)}
+function realHtml(s){return esc(s).replace(/\u0000(\d+)\u0001/g,(_,i)=>`<mark>${esc(PAIRS[i][0])}</mark>`)}
+let lastAns='',auditMin=14;
+function drawAns(){if(!lastAns)return;$('ans').innerHTML=$('reid').getAttribute('aria-checked')==='true'?realHtml(lastAns):tokHtml(lastAns)}
+$('reid').onclick=()=>{$('reid').setAttribute('aria-checked',$('reid').getAttribute('aria-checked')!=='true');drawAns()};
+async function runAi(){
+  const id=start('ai');aiRan=true;$('runAi').disabled=true;lastAns='';
+  const P=['pl1','pl2','pl3','pl4'];P.forEach(p=>$(p).classList.remove('on'));
+  $('pl1').classList.add('on');renderRed();await wait(400);if(!alive('ai',id))return;
+  $('pl2').classList.add('on');const toks=[...$('redOut').querySelectorAll('.tok')];toks.forEach(t=>t.style.opacity=speed?0:1);
+  for(const t of toks){if(!alive('ai',id))return;t.style.opacity=1;await wait(110)}
+  $('aiMsg').textContent='Sent to Claude with '+R.map.filter(m=>pol[m.p]).length+' details swapped for stand-ins. Claude sees the same case, but nothing that identifies the client left Gain.';
+  $('pl3').classList.add('on');
+  const p=presets[curPreset];
+  const raw=p?p.ans:'In this demo Claude\'s answers are prepared examples. The redactor did run on your own text: see the middle panel for the stand-ins it used.';
+  const tk=tokenise(raw);
+  $('reid').setAttribute('aria-checked','false');$('ans').textContent='';
+  if(speed){const plain=tk.replace(/\u0000(\d+)\u0001/g,(_,i)=>PAIRS[i][1]);const el=$('ans');el.classList.add('typing');const st=12;for(let i=0;i<plain.length;i+=st){if(!alive('ai',id)){el.classList.remove('typing');return}el.textContent=plain.slice(0,i+st);await new Promise(r=>setTimeout(r,30))}el.classList.remove('typing')}
+  if(!alive('ai',id))return;lastAns=tk;drawAns();await wait(700);if(!alive('ai',id))return;
+  $('pl4').classList.add('on');$('reid').setAttribute('aria-checked','true');drawAns();
+  $('vault').innerHTML=R.map.filter(m=>pol[m.p]).map(m=>`<div><span class="tok al">${esc(m.alias)}</span><span>${esc(m.real)}</span></div>`).join('')||'<span class="mut small">Nothing was swapped.</span>';
+  const n=R.map.filter(m=>pol[m.p]).length;auditMin++;
+  $('audit').tBodies[0].insertAdjacentHTML('afterbegin',`<tr class="chg"><td>9:${String(auditMin).padStart(2,'0')}am</td><td>Jeremy Roche</td><td>${p?p.m:'None'}</td><td>${p?p.task:'Own text'}</td><td>${n}</td><td>Claude</td><td><span class="chip a">Waiting for review</span></td></tr>`);
+  $('runAi').disabled=false;$('runAi').textContent='Send again';
+}
+$('runAi').onclick=runAi;
+$('audit').tBodies[0].innerHTML=[['8:41am','J. Kratzmann','10455','Summarise WorkCover reasons',9,'Used in file'],['8:12am','J. Roche','10066','Conference pack check',22,'Used in file'],['7:55am','Jeremy Roche','10377','Insurer reply',6,'Approved']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>Claude</td><td><span class="chip g">${r[5]}</span></td></tr>`).join('');
+
+/* ---------- walkthrough ---------- */
+const tour=[
+  {t:'This is where a Gain lawyer starts the day. Overnight, Gain AI worked through Outlook, Actionstep, the CRM and the portal. Watch the overnight run.',go:()=>{show('today');runOvernight();glow('ovCard')}},
+  {t:'It leaves a short list of what needs Jeremy first, each with the work already prepared.',go:()=>{show('today');glow('queue')}},
+  {t:'Jeremy\'s Outlook calendar had a clash on Wednesday. Gain AI found a free slot and blocked preparation time before each meeting. One click accepts the fix.',go:()=>{show('today');glow('calCard')}},
+  {t:'The website, CRM, Actionstep, Outlook and the client portal are joined up, and every AI request goes through the redactor.',go:()=>{show('today');glow('ecoCard')}},
+  {t:'A Free Claim Check came in at 6:42am. Gain AI read it and worked out the scheme, the deadline and a second claimant.',go:()=>{show('leads');openLead('hollis');glow('leadDetail')}},
+  {t:'At 7:58am Tegan rang. Gain AI took the call, picked up the facts, checked three time limits, ran a conflict check and gave a first view of the claim.',go:async()=>{show('leads');if(selLead!=='hollis')openLead('hollis');glow('callCard');await runCall()}},
+  {t:'It prepared a text for Tegan, notes for Jeremy\'s call-back, a pre-filled claim notice and a file checklist. Nothing is sent until Jeremy approves.',go:()=>{show('leads');if(selLead!=='hollis')openLead('hollis');ltab('noac');glow('leadOut')}},
+  {t:'Other enquiries are screened too. Each shows its scheme, time limit risk and next step, so a lawyer can accept or decline in seconds.',go:()=>{show('leads');openLead('abara');glow('leadDetail')}},
+  {t:'Tegan signs the costs agreement online, and the matter opens in Actionstep with the key date already in the diary.',go:async()=>{show('leads');openLead('hollis');if(convertState===0)await convert();if(convertState===2)await convert();glow('leadOut')}},
+  {t:'Gain AI checked all 412 open matters against Queensland time limits and found 2 key dates that weren\'t in the diary. Each comes with a draft ready to approve.',go:async()=>{show('matters');showList();await runScan();glow('dCard');openDraft('bianchi')}},
+  {t:'New medical records filed overnight are summarised, and each suggested chronology entry links back to its page.',go:()=>{show('matters');showList();glow('recCard')}},
+  {t:'Daniel Kowalski\'s matter follows the CTP steps. Gain AI read 214 pages of records into a chronology and flagged 3 issues, each linked to its page.',go:()=>{openMatter('10377','docs');runChrono();glow('tl')}},
+  {t:'From the chronology it builds a schedule of damages. Add the surgery and every figure updates, with the reasons shown.',go:()=>{openMatter('10377','val');setTimeout(()=>{if(!V.surg&&$('surg'))$('surg').click()},speed?1800:0)}},
+  {t:'In Outlook, every email is filed to its matter, key dates go in the diary, and replies are drafted. One click gives a plain-English version for a client.',go:async()=>{await openMail('tranq');glow('read');if($('mAlt')&&!altOn.tranq)$('mAlt').click()}},
+  {t:'Once Jeremy approves, Daniel sees his appointment in the portal and can add receipts, which go straight onto his claim.',go:async()=>{if(!imeApproved)approveIme();show('portal');glow('phone');await wait(600);$('upload').click()}},
+  {t:'Gain AI also notices clients who haven\'t heard from Gain for a while, and drafts an update from what is on the file.',go:()=>{show('portal');glow('cuCard')}},
+  {t:'When a lawyer wants Claude\'s help, the redactor swaps every client detail for a consistent stand-in, so Claude still understands the case without knowing who the client is. When the answer comes back, the real details are restored, and every request is logged.',go:()=>{show('ai');setPreset(0);runAi();glow('flowCard')}},
+  {t:'And anyone can ask Gain AI a question. It shows the steps it took and links each answer to its source.',go:()=>{openAsk();ask(0)}},
+  {t:'One connected system: faster responses to new clients, more capacity for every lawyer, and client data that stays inside Gain.',go:()=>{closeAsk();show('today');glow('ecoCard')}}];
+let ti=0;
+function glow(id){document.querySelectorAll('.glow').forEach(x=>x.classList.remove('glow'));const el=$(id);if(el){el.classList.add('glow');scrollTo_(el)}}
+function tourGo(i){ti=Math.max(0,Math.min(tour.length-1,i));$('tour').classList.add('on');document.body.classList.add('touring');$('tn').textContent=ti+1;$('tt').textContent=tour[ti].t;$('tb').disabled=ti===0;$('tx').textContent=ti===tour.length-1?'Finish':'Next';tour[ti].go()}
+$('play').onclick=()=>tourGo(0);
+$('tx').onclick=()=>{if(ti===tour.length-1)endTour();else tourGo(ti+1)};
+$('tb').onclick=()=>tourGo(ti-1);
+$('te').onclick=endTour;
+function endTour(){$('tour').classList.remove('on');document.body.classList.remove('touring');glow('')}
+
+
+/* ---------- Ask Gain AI ---------- */
+const qa=[
+  {q:'What is urgent today?',k:/urgent|today|first|priority|deadline/,tr:['Read the critical dates on 412 matters in Actionstep','Read 64 overnight emails in Outlook','Ranked by days left'],a:()=>`Four things, all with drafts ready:<br>1. <b>T. Bianchi:</b> claim notice due <b>Thu 24 Dec</b>. The diary had March, but the 1-month rule applies.<br>2. <b>R. Patel:</b> WorkCover application due <b>Thu 24 Dec</b>.<br>3. <b>Daniel Kowalski:</b> reply to Northgate Mutual by <b>Thu 24 Dec</b>.<br>4. <b>Tegan Hollis:</b> claim notice to the Nominal Defendant by <b>Thu 7 Jan</b>.`,src:[['Critical dates','data-go="matters" data-act="scan"']]},
+  {q:'When is Tegan Hollis\'s claim notice due?',k:/hollis|tegan|nominal/,tr:['Read her Free Claim Check and call transcript','Checked 3 Queensland time limits','Took the earliest'],a:()=>'<b>Thursday 7 January 2027</b>, 17 days away. The other vehicle wasn\'t identified, so the 3-month rule for the Nominal Defendant applies. It is earlier than 1 month after she first saw a lawyer (21 Jan) and 9 months from the accident (7 Jul).',src:[['Tegan\'s enquiry','data-go="leads" data-lead="hollis"']]},
+  {q:'What will the insurer argue on Kowalski?',k:/kowalski|daniel|insurer|argue|shoulder/,tr:['Read the 214-page records bundle','Compared every record that mentions the shoulder','Swapped client details for stand-ins before asking Claude for a second opinion, then restored them'],a:()=>'Three things:<br>1. <b>Left or right?</b> The ED notes say left shoulder (p.7). Every later record says right.<br>2. <b>A 10-week gap</b> in treatment from July to September. The GP note on p.131 explains it.<br>3. <b>Wear in the joint</b> on the MRI (p.160). The surgeon says the tear fits the crash (p.188).',src:[['Chronology','data-go="matters" data-matter="10377" data-tab="docs"']]},
+  {q:'What is Daniel Kowalski\'s claim worth?',k:/worth|value|damages|estimate|money/,tr:['Read the chronology and 12 months of payslips','Matched the injury to item 97 of the injury scale','Applied the care test in the Civil Liability Act'],a:()=>{const r=calc();return `On the current settings, about <b>${money(r.mid)}</b>, in a range of ${money(r.lo)} to ${money(r.hi)}. ${V.surg?'This includes the surgery.':'If Daniel has the surgery, it goes up and his partner\'s care becomes claimable.'} These are demo figures.`},src:[['Schedule of damages','data-go="matters" data-matter="10377" data-tab="val"']]},
+  {q:'Which clients haven\'t heard from us?',k:/heard|update|contact|client/,tr:['Checked the last contact date on every open matter','Pulled the latest news from each file'],a:()=>'Three clients have gone more than two weeks without an update: <b>T. Bianchi</b> (28 days), <b>M. Tran</b> (22 days) and <b>J. Reyes</b> (19 days). An update for each is drafted from what is on the file.',src:[['Client updates','data-go="portal"']]},
+  {q:'Does client data go to Claude?',k:/claude|private|privacy|data|safe|secure|redact/,tr:['Checked the redactor settings','Read the audit log'],a:()=>'Only after the redactor has swapped names, dates of birth, addresses, phone numbers, claim numbers and medical providers for consistent stand-ins. Daniel Kowalski might become Michael Hartmann every time he is mentioned, so Claude still follows the case. The real details stay inside Gain and are restored when the answer returns. Every request is logged with who sent it.',src:[['Private AI','data-go="ai"']]},
+  {q:'What came in overnight?',k:/overnight|night|came in|email|inbox/,tr:['Read the overnight run log'],a:()=>'64 emails, 58 of them filed to matters automatically, with 9 replies drafted. 4 new enquiries, 612 pages of records read, 412 matters checked against time limits, 1 calendar clash fixed, and 3 client updates drafted.',src:[['Outlook','data-go="mail"'],['Leads','data-go="leads"']]}];
+function openAsk(){$('askd').classList.add('on');$('askq').focus()}
+function closeAsk(){$('askd').classList.remove('on')}
+$('askbtn').onclick=openAsk;$('askx').onclick=closeAsk;
+$('sugg').innerHTML=qa.map((x,i)=>`<button class="btn sm" data-qi="${i}">${esc(x.q)}</button>`).join('');
+$('alog').addEventListener('click',e=>{const b=e.target.closest('[data-qi]');if(b)ask(+b.dataset.qi)});
+$('askf').onsubmit=e=>{e.preventDefault();const v=$('askq').value.trim();if(!v)return;$('askq').value='';const i=qa.findIndex(x=>x.k.test(v.toLowerCase()));ask(i,v)};
+async function ask(i,text){
+  const id=start('ask');const x=qa[i];const log=$('alog');
+  log.insertAdjacentHTML('beforeend',`<div class="uq">${esc(text||x.q)}</div>`);
+  const tr=document.createElement('div');tr.className='tr';log.appendChild(tr);log.scrollTop=log.scrollHeight;
+  if(!x){await wait(300);tr.remove();log.insertAdjacentHTML('beforeend','<div class="an">In this demo I can answer questions about the example files. Try one of these:</div><div class="sugg">'+qa.map((y,j)=>`<button class="btn sm" data-qi="${j}">${esc(y.q)}</button>`).join('')+'</div>');log.scrollTop=log.scrollHeight;return}
+  for(const s of x.tr){if(!alive('ask',id))return;await stepLine(tr,s,380)}
+  const an=document.createElement('div');an.className='an';log.appendChild(an);
+  an.innerHTML=x.a()+`<div class="row" style="margin-top:8px">${x.src.map(s=>`<button class="btn sm" ${s[1]}>Open ${esc(s[0])}</button>`).join('')}</div>`;
+  log.scrollTop=log.scrollHeight;
+}
+
+/* ---------- start ---------- */
+drawKan();drawMatters();drawMlist();drawDl();drawRecs();drawCu();drawIbx();
+show(location.hash.slice(1)||'today');
+}
+</script>
+</body>
+</html>
